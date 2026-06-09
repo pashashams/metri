@@ -1,0 +1,40 @@
+# syntax=docker/dockerfile:1
+# ---------------------------------------------------------------------------
+# Frappe v15 production image with the melkmetri_core app baked in.
+# Build context = repository root.
+#
+# NOTE: building this image downloads Frappe v15 from GitHub and runs an asset
+# build — the build host needs outbound internet access. Site creation and
+# migrations happen at runtime (see deploy/scripts/deploy.sh), NOT at build.
+# ---------------------------------------------------------------------------
+
+FROM frappe/bench:latest
+
+USER root
+COPY deploy/frappe-entrypoint.sh /usr/local/bin/frappe-entrypoint.sh
+RUN chmod +x /usr/local/bin/frappe-entrypoint.sh
+USER frappe
+
+WORKDIR /home/frappe
+# Frappe v15 requires Python <=3.12 (image default may be newer).
+ENV PYENV_VERSION=3.12.12
+RUN bench init --skip-redis-config-generation --frappe-branch version-15 \
+      --python python3.12 frappe-bench
+
+WORKDIR /home/frappe/frappe-bench
+# Install the custom app. `bench get-app` does not accept a plain non-git local
+# path in this bench version, so install editable + register in apps.txt.
+COPY --chown=frappe:frappe backend/apps/melkmetri_core ./apps/melkmetri_core
+RUN ./env/bin/pip install -e apps/melkmetri_core \
+ && printf 'frappe\nmelkmetri_core\n' > sites/apps.txt \
+ && bench build
+
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/frappe-entrypoint.sh"]
+# Default service = production gunicorn web server.
+# Workers / scheduler override `command:` in docker-compose.
+CMD ["/home/frappe/frappe-bench/env/bin/gunicorn", \
+     "--chdir=/home/frappe/frappe-bench/sites", \
+     "--bind=0.0.0.0:8000", "--workers=2", "--threads=4", \
+     "--worker-class=gthread", "--worker-tmp-dir=/dev/shm", \
+     "--timeout=120", "--preload", "frappe.app:application"]

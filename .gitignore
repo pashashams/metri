@@ -1,0 +1,28 @@
+/node_modules
+/.next
+/out
+/build
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*.local
+# env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging
+.env.production
+deploy/.env
+deploy/.env.staging
+deploy/.env.production
+
+# local Claude settings
+.claude/settings.local.json
+
+# Next / build
+.next/
+out/
+dist/
+node_modules/

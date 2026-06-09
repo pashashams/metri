@@ -1,0 +1,21 @@
+# Shared by the frontend and Frappe image builds (context = repo root).
+node_modules
+.next
+out
+build
+.git
+.gitignore
+*.log
+npm-debug.log*
+.DS_Store
+.env
+.env.local
+.env*.local
+tsconfig.tsbuildinfo
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+# Large design reference images at the repo root (not part of the app).
+ChatGPT Image*.png
+# Backend python build artifacts (the app source itself IS needed for the Frappe image).
+backend/apps/melkmetri_core/**/*.egg-info

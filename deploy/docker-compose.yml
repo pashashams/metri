@@ -1,0 +1,160 @@
+# ===========================================================================
+# Melk Metri — base production-shaped stack.
+# Compose file lives in deploy/ ; build context is the repo root (..).
+# Use with an env file:  docker compose --env-file deploy/.env.example config
+# Override per environment with docker-compose.staging.yml / .production.yml.
+# ===========================================================================
+name: melkmetri
+
+# Shared env for all Frappe service variants (backend/workers/scheduler).
+x-frappe-env: &frappe-env
+  DB_HOST: mariadb
+  REDIS_CACHE_URL: ${REDIS_CACHE_URL:-redis://redis-cache:6379}
+  REDIS_QUEUE_URL: ${REDIS_QUEUE_URL:-redis://redis-queue:6379}
+  FRAPPE_SITE_NAME: ${FRAPPE_SITE_NAME:?set FRAPPE_SITE_NAME}
+
+x-frappe-base: &frappe-base
+  image: ${FRAPPE_IMAGE:-melkmetri/backend:latest}
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile.frappe
+  environment: *frappe-env
+  volumes:
+    - frappe_sites:/home/frappe/frappe-bench/sites
+    - frappe_logs:/home/frappe/frappe-bench/logs
+  restart: unless-stopped
+  networks: [internal]
+
+services:
+  # ----------------------------- Data stores ----------------------------- #
+  mariadb:
+    image: docker.io/mariadb:11.8
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MARIADB_AUTO_UPGRADE: 1
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    networks: [internal]
+
+  redis-cache:
+    image: docker.io/redis:7-alpine
+    command: ["redis-server", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_cache_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    networks: [internal]
+
+  redis-queue:
+    image: docker.io/redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_queue_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    networks: [internal]
+
+  # ------------------------------- Frappe -------------------------------- #
+  frappe-backend:
+    <<: *frappe-base
+    # Default CMD from the image = production gunicorn on :8000.
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/api/method/ping || exit 1"]
+      interval: 20s
+      timeout: 8s
+      retries: 6
+      start_period: 60s
+
+  frappe-worker-short:
+    <<: *frappe-base
+    command: ["bench", "worker", "--queue", "short,default"]
+    depends_on:
+      frappe-backend:
+        condition: service_started
+
+  frappe-worker-long:
+    <<: *frappe-base
+    command: ["bench", "worker", "--queue", "long"]
+    depends_on:
+      frappe-backend:
+        condition: service_started
+
+  frappe-scheduler:
+    <<: *frappe-base
+    command: ["bench", "schedule"]
+    depends_on:
+      frappe-backend:
+        condition: service_started
+
+  # ------------------------------ Frontend ------------------------------- #
+  frontend:
+    image: ${FRONTEND_IMAGE:-melkmetri/frontend:latest}
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?set NEXT_PUBLIC_APP_URL}
+    environment:
+      NODE_ENV: production
+      # NEXT_PUBLIC_* are baked at build; repeated here for clarity/runtime.
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
+      # SERVER-ONLY — never exposed to the browser. The BFF proxy uses this.
+      FRAPPE_BASE_URL: ${FRAPPE_BASE_URL:-http://frappe-backend:8000}
+      FRAPPE_API_TIMEOUT_MS: ${FRAPPE_API_TIMEOUT_MS:-20000}
+    depends_on:
+      frappe-backend:
+        condition: service_started
+    restart: unless-stopped
+    networks: [internal]
+
+  # ------------------------------- Nginx --------------------------------- #
+  nginx:
+    image: docker.io/nginx:1.27-alpine
+    depends_on:
+      - frontend
+      - frappe-backend
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/site.conf:/etc/nginx/conf.d/default.conf:ro
+      # Frappe public/private files & built assets (read-only) for direct serving.
+      - frappe_sites:/var/www/frappe/sites:ro
+    restart: unless-stopped
+    networks: [internal]
+
+volumes:
+  mariadb_data:
+  frappe_sites:
+  frappe_logs:
+  redis_cache_data:
+  redis_queue_data:
+
+networks:
+  internal:
+    driver: bridge
