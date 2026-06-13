@@ -18,11 +18,13 @@ import { frappeGet } from "@/lib/api/browser-client";
 import { ENDPOINTS } from "@/lib/api/endpoints";
 import type { ActiveInvestment, MarketOrder } from "@/lib/api/types";
 import { toPersianError } from "@/lib/api/errors";
-
-const STATUS_FA: Record<string, string> = {
-  Open: "باز", "Partially Filled": "نیمه‌تکمیل", Filled: "تکمیل", Cancelled: "لغو", Expired: "منقضی",
-  Executed: "اجراشده",
-};
+import {
+  MARKET_ORDER_STATUS_FA as STATUS_FA,
+  LIQUIDITY_WARNING_COPY,
+  SETTLEMENT_ESTIMATE_COPY,
+  SELL_LIFECYCLE,
+  SELL_LIFECYCLE_NOTE,
+} from "@/lib/content/secondary-market";
 
 function OrdersTable({ orders }: { orders: MarketOrder[] }) {
   if (orders.length === 0) return <p className="px-5 py-8 text-center text-[13px] text-muted">سفارشی وجود ندارد.</p>;
@@ -230,12 +232,33 @@ export function SecondaryMarketView() {
             </div>
           </Panel>
 
-          <div className="flex items-start gap-3 rounded-[var(--radius-md)] border border-amber-200 bg-amber-50/60 p-4">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" strokeWidth={1.7} />
-            <p className="text-[12.5px] leading-6 text-amber-800">
-              هشدار ریسک: قیمت‌گذاری در بازار ثانویه بر اساس عرضه و تقاضا تعیین می‌شود و ممکن است با ارزش روز متفاوت باشد.
+          <div className="rounded-[var(--radius-md)] border border-warning-border/60 bg-warning-bg p-4">
+            <div className="flex items-start gap-3">
+              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-foreground" strokeWidth={1.7} />
+              <p className="text-[12.5px] leading-6 text-muted">{LIQUIDITY_WARNING_COPY}</p>
+            </div>
+            <p className="mt-3 border-t border-warning-border/50 pt-3 text-[12px] leading-6 text-muted">
+              {SETTLEMENT_ESTIMATE_COPY}
             </p>
           </div>
+
+          {/* Realistic sell lifecycle — sets expectations that selling is not instant */}
+          <Panel title="مراحل فروش سهم متری" bodyClassName="p-0">
+            <ol className="divide-y divide-border">
+              {SELL_LIFECYCLE.map((stage, i) => (
+                <li key={stage.key} className="flex items-start gap-3 px-5 py-3.5">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-soft text-[12px] font-bold text-foreground tnum">
+                    {faNum(i + 1)}
+                  </span>
+                  <div>
+                    <div className="text-[13.5px] font-bold text-foreground">{stage.label}</div>
+                    <div className="mt-0.5 text-[12px] leading-6 text-muted">{stage.description}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="border-t border-border px-5 py-3 text-[11.5px] leading-6 text-muted">{SELL_LIFECYCLE_NOTE}</p>
+          </Panel>
         </div>
       </div>
     </>
