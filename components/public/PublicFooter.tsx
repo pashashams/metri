@@ -85,6 +85,17 @@ export function PublicFooter() {
         </div>
       </div>
 
+      {/* Risk / legal disclosure */}
+      <div className="border-t border-border">
+        <div className="container-x py-6">
+          <p className="rounded-[var(--radius-md)] border border-warning-border/60 bg-warning-bg px-5 py-4 text-[13px] leading-7 text-muted">
+            سرمایه‌گذاری در پروژه‌های ملکی ممکن است با ریسک‌هایی مانند تأخیر در اجرا،
+            تغییرات بازار و نقدشوندگی همراه باشد. پیش از سرمایه‌گذاری، جزئیات هر پروژه و
+            اسناد مرتبط را بررسی کنید.
+          </p>
+        </div>
+      </div>
+
       <div className="border-t border-border">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-center text-[13px] text-muted sm:flex-row sm:text-right">
           <span>تمامی حقوق این وب‌سایت متعلق به ملک متری است.</span>

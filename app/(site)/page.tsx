@@ -7,9 +7,11 @@ import {
   DashboardPreview,
   FinalCta,
   FeaturedHeaderAction,
+  FaqViewAllAction,
+  FaqSupportCard,
 } from "@/components/home/sections";
-import { SearchFilterBar } from "@/components/SearchFilterBar";
-import { ProjectCard } from "@/components/ProjectCard";
+import { HomeSearch } from "@/components/home/HomeSearch";
+import { HomeProjectCard } from "@/components/home/HomeProjectCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SectionHeader } from "@/components/ui/primitives";
 import { OrganizationSchema, WebSiteSchema } from "@/components/seo/schemas";
@@ -50,7 +52,7 @@ export default async function HomePage() {
 
       {/* Project search */}
       <section className="container-x pt-20 sm:pt-24">
-        <SearchFilterBar />
+        <HomeSearch />
       </section>
 
       <HowItWorks />
@@ -65,7 +67,7 @@ export default async function HomePage() {
         />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((p) => (
-            <ProjectCard key={p.id} project={p} />
+            <HomeProjectCard key={p.id} project={p} />
           ))}
         </div>
       </section>
@@ -75,10 +77,14 @@ export default async function HomePage() {
       {/* FAQ */}
       <section className="container-x pt-20 sm:pt-24">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.4fr] lg:gap-12">
-          <SectionHeader
-            title="سؤالات متداول"
-            description="پاسخ پرسش‌های رایج درباره سرمایه‌گذاری متری در ملک متری."
-          />
+          <div className="flex flex-col gap-6">
+            <SectionHeader
+              title="سوالات متداول"
+              description="پاسخ پرسش‌های رایج درباره سرمایه‌گذاری متری در ملک متری."
+              action={<FaqViewAllAction />}
+            />
+            <FaqSupportCard />
+          </div>
           <FaqAccordion items={homeFaq} />
         </div>
       </section>

@@ -24,6 +24,15 @@
   --success: 31 122 77;
   --danger: 180 35 24;
 
+  /* Muted gold — reserved for ownership / legal / trust cues (real-estate accent). */
+  --gold: 185 154 95;        /* #B99A5F */
+  --gold-soft: 244 238 226;  /* warm gold-tinted surface */
+  --gold-line: 224 210 184;  /* hairline gold rule */
+
+  /* Soft warning (risk / disclosure callouts). */
+  --warning-bg: 255 247 230;     /* #FFF7E6 */
+  --warning-border: 231 199 109; /* #E7C76D */
+
   --shadow-soft: 0 14px 40px rgba(0, 0, 0, 0.06);
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.055);
 

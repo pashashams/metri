@@ -19,6 +19,11 @@ const config: Config = {
         "primary-foreground": "rgb(var(--primary-foreground) / <alpha-value>)",
         success: "rgb(var(--success) / <alpha-value>)",
         danger: "rgb(var(--danger) / <alpha-value>)",
+        gold: "rgb(var(--gold) / <alpha-value>)",
+        "gold-soft": "rgb(var(--gold-soft) / <alpha-value>)",
+        "gold-line": "rgb(var(--gold-line) / <alpha-value>)",
+        "warning-bg": "rgb(var(--warning-bg) / <alpha-value>)",
+        "warning-border": "rgb(var(--warning-border) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["var(--font-vazir)", "Tahoma", "sans-serif"],

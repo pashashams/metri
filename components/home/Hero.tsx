@@ -1,6 +1,6 @@
-import { Users, ArrowLeft } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { projects } from "@/lib/data";
-import { toman, faPercent, faNum } from "@/lib/utils";
+import { toman, faPercent } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
 import { PropertyImage } from "@/components/ui/PropertyImage";
 import { ProgressBar } from "@/components/ui/primitives";
@@ -10,101 +10,86 @@ export function Hero() {
 
   return (
     <section className="container-x pt-10 sm:pt-14 lg:pt-16">
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         {/* Right: copy */}
         <div className="animate-fade-up order-1">
-          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-soft px-3.5 py-1.5 text-[13px] text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold-line bg-gold-soft px-3.5 py-1.5 text-[13px] font-medium text-foreground">
+            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
             سرمایه‌گذاری متری، مالکیت واقعی و رسمی
           </span>
-          <h1 className="mt-5 text-[34px] font-extrabold leading-[1.25] tracking-tight text-foreground sm:text-[44px] lg:text-[52px]">
-            سرمایه‌گذاری متری
-            <br /> در املاک، شفاف و هوشمند
+          <h1 className="mt-6 text-[32px] font-extrabold leading-[1.32] tracking-tight text-foreground sm:text-[42px] lg:text-[48px]">
+            سرمایه‌گذاری متری در پروژه‌های ملکی،
+            <br className="hidden sm:block" />{" "}
+            <span className="text-gold">شفاف و قابل پیگیری</span>
           </h1>
-          <p className="mt-5 max-w-xl text-[15.5px] leading-8 text-muted">
-            با ملک متری، مالکیت واقعی و شفاف از رشد ارزش املاک در بهترین مناطق
-            تهران سهم ببرید.
+          <p className="mt-6 max-w-xl text-[15.5px] leading-8 text-muted">
+            پروژه‌های معتبر ملکی را بررسی کنید، مالکیت متری خریداری کنید و عملکرد
+            سرمایه‌گذاری خود را در پنل شخصی دنبال کنید.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <ButtonLink href="/projects" size="lg">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <ButtonLink href="/projects" size="lg" className="rounded-[14px]">
               شروع سرمایه‌گذاری
             </ButtonLink>
-            <ButtonLink href="/#how" variant="outline" size="lg">
+            <ButtonLink href="/#how" variant="outline" size="lg" className="rounded-[14px]">
               چگونه کار می‌کند؟
             </ButtonLink>
           </div>
 
-          <div className="mt-9 flex items-center gap-4">
-            <div className="flex -space-x-3 space-x-reverse">
-              {[0, 1, 2, 3].map((i) => (
-                <span
-                  key={i}
-                  className="h-9 w-9 rounded-full border-2 border-background bg-surface-warm"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(135deg,#e9e5dc,#d7d2c6)",
-                  }}
-                />
-              ))}
-            </div>
-            <p className="text-[13.5px] text-muted">
-              <span className="font-bold text-foreground tnum">+۱۲,۴۰۰</span> سرمایه‌گذار تا امروز
-            </p>
+          <div className="mt-8 flex items-center gap-2.5 border-t border-border pt-6 text-[13.5px] text-muted">
+            <ShieldCheck className="h-4 w-4 text-gold" strokeWidth={1.8} />
+            مالکیت واقعی و ثبت‌شده در سند رسمی
           </div>
         </div>
 
-        {/* Left: image + floating project card */}
+        {/* Left: image + overlaid investment summary card */}
         <div className="animate-fade-up order-2 [animation-delay:0.12s]">
           <div className="relative">
             <PropertyImage
               src={featured.image}
               alt={featured.title}
-              className="aspect-[4/3.4] w-full rounded-[var(--radius-xl)] shadow-soft sm:aspect-[4/3]"
+              className="aspect-[4/3.4] w-full rounded-[var(--radius-xl)] shadow-soft ring-1 ring-black/[0.04] sm:aspect-[4/3.2]"
             />
 
-            {/* Floating featured card */}
-            <div className="mx-auto -mt-20 w-[92%] rounded-[var(--radius-lg)] border border-border bg-surface/95 p-5 shadow-soft backdrop-blur-sm sm:absolute sm:bottom-5 sm:left-5 sm:right-auto sm:mt-0 sm:w-[300px]">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-[15px] font-bold text-foreground">{featured.title}</h3>
-                  <p className="mt-0.5 text-[12px] text-muted">{featured.location}</p>
+            {/* Investment summary card — a compact, formal project dossier */}
+            <div className="mx-auto -mt-24 w-[94%] overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface shadow-soft sm:absolute sm:bottom-6 sm:left-6 sm:right-auto sm:mt-0 sm:w-[330px]">
+              <div className="h-[3px] w-full bg-gold" aria-hidden />
+              <div className="p-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11.5px] font-semibold uppercase tracking-wide text-gold">
+                    پروژه منتخب
+                  </span>
+                  <span className="rounded-full border border-gold-line bg-gold-soft px-2.5 py-1 text-[11.5px] font-semibold text-foreground">
+                    در حال تأمین
+                  </span>
                 </div>
-                <span className="rounded-full bg-foreground px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">
-                  منتخب
-                </span>
-              </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 text-[12px]">
-                <div className="rounded-[10px] bg-surface-soft p-2.5">
-                  <div className="text-muted">قیمت هر متر</div>
-                  <div className="mt-1 font-bold text-foreground tnum">{toman(featured.pricePerMeter)}</div>
-                </div>
-                <div className="rounded-[10px] bg-surface-soft p-2.5">
-                  <div className="text-muted">بازده مورد انتظار</div>
-                  <div className="mt-1 font-bold text-success tnum">{faPercent(featured.expectedReturn)} سالانه</div>
-                </div>
-              </div>
+                <h2 className="mt-3 text-[17px] font-bold leading-6 text-foreground">{featured.title}</h2>
+                <p className="mt-1 text-[13px] text-muted">{featured.location}</p>
 
-              <div className="mt-3.5">
-                <div className="mb-1.5 flex items-center justify-between text-[12px]">
-                  <span className="text-muted">درصد تأمین سرمایه</span>
-                  <span className="font-semibold text-foreground tnum">{faPercent(featured.funding)}</span>
-                </div>
-                <ProgressBar value={featured.funding} />
-              </div>
+                <div className="my-4 h-px w-full bg-border" />
 
-              <div className="mt-4 flex items-center gap-2 text-[12px] text-muted">
-                <Users className="h-3.5 w-3.5" strokeWidth={1.7} />
-                <span><span className="font-semibold text-foreground tnum">+{faNum(featured.investors)}</span> سرمایه‌گذار</span>
-              </div>
+                <dl className="space-y-3.5">
+                  <div className="flex items-center justify-between">
+                    <dt className="text-[13px] text-muted">قیمت هر متر</dt>
+                    <dd className="text-[14px] font-bold text-foreground tnum">{toman(featured.pricePerMeter)}</dd>
+                  </div>
 
-              <div className="mt-4 flex gap-2">
-                <ButtonLink href="/projects" size="sm" className="flex-1">
-                  مشاهده پروژه‌ها
-                </ButtonLink>
-                <ButtonLink href={`/projects/${featured.id}`} variant="outline" size="sm" className="flex-1">
-                  جزئیات
-                  <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} />
+                  <div>
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <dt className="text-[13px] text-muted">پیشرفت تأمین سرمایه</dt>
+                      <dd className="text-[13.5px] font-bold text-foreground tnum">{faPercent(featured.funding)}</dd>
+                    </div>
+                    <ProgressBar value={featured.funding} className="h-2" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <dt className="text-[13px] text-muted">بازده مورد انتظار</dt>
+                    <dd className="text-[14.5px] font-extrabold text-success tnum">{faPercent(featured.expectedReturn)} سالانه</dd>
+                  </div>
+                </dl>
+
+                <ButtonLink href={`/projects/${featured.id}`} size="sm" className="mt-5 w-full rounded-[12px]">
+                  مشاهده پروژه
                 </ButtonLink>
               </div>
             </div>

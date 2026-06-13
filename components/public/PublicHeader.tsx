@@ -33,8 +33,13 @@ export function PublicHeader() {
     router.refresh();
   }
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href.split("#")[0]) && href !== "/";
+  // Anchor links (e.g. "/#how") are in-page jumps, not routes, so they never
+  // count as the active page — this prevents several items lighting up at once.
+  const isActive = (href: string) => {
+    if (href.includes("#")) return false;
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href + "/");
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
@@ -53,7 +58,7 @@ export function PublicHeader() {
             >
               {item.label}
               {isActive(item.href) && (
-                <span className="absolute inset-x-3.5 -bottom-[1px] h-[2px] rounded-full bg-foreground" />
+                <span className="absolute inset-x-3.5 -bottom-[1px] h-[2px] rounded-full bg-gold" />
               )}
             </Link>
           ))}
