@@ -4,6 +4,7 @@ import type { Project } from "@/lib/data";
 import { faPercent, toman, shortToman } from "@/lib/utils";
 import { PropertyImage } from "@/components/ui/PropertyImage";
 import { Badge, ProgressBar } from "@/components/ui/primitives";
+import { RiskBadge } from "@/components/ui/RiskBadge";
 
 /**
  * Homepage variant of ProjectCard. Same Project shape and same /projects/[id]
@@ -32,6 +33,11 @@ export function HomeProjectCard({ project }: { project: Project }) {
             <Badge tone={project.status === "new" ? "new" : "neutral"} className="backdrop-blur">
               {project.badge}
             </Badge>
+          </span>
+        )}
+        {project.riskLevel && (
+          <span className="absolute left-3 top-3">
+            <RiskBadge level={project.riskLevel} className="backdrop-blur" />
           </span>
         )}
         {/* gold ownership hairline */}

@@ -57,6 +57,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "ava-zaferanieh",
+    riskLevel: "low",
     title: "پروژه آوا زعفرانیه",
     location: "زعفرانیه، تهران",
     city: "تهران",
@@ -79,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     id: "aseman-pasdaran",
+    riskLevel: "medium",
     title: "پروژه آسمان پاسداران",
     location: "پاسداران، تهران",
     city: "تهران",
@@ -100,6 +102,7 @@ export const projects: Project[] = [
   },
   {
     id: "niayesh-elahieh",
+    riskLevel: "low",
     title: "پروژه نیایش الهیه",
     location: "الهیه، تهران",
     city: "تهران",
@@ -121,6 +124,7 @@ export const projects: Project[] = [
   },
   {
     id: "bagh-argentina",
+    riskLevel: "high",
     title: "پروژه باغ آرژانتین",
     location: "آرژانتین، تهران",
     city: "تهران",
@@ -142,6 +146,7 @@ export const projects: Project[] = [
   },
   {
     id: "villas-lavasan",
+    riskLevel: "medium",
     title: "پروژه ویلاهای لواسان",
     location: "لواسان",
     city: "لواسان",
@@ -163,6 +168,7 @@ export const projects: Project[] = [
   },
   {
     id: "khaneh-sefid",
+    riskLevel: "medium",
     title: "پروژه خانه سفید",
     location: "سعادت‌آباد، تهران",
     city: "تهران",
@@ -184,6 +190,7 @@ export const projects: Project[] = [
   },
   {
     id: "bahar-farmanieh",
+    riskLevel: "low",
     title: "پروژه بهار فرمانیه",
     location: "فرمانیه، تهران",
     city: "تهران",
@@ -205,6 +212,7 @@ export const projects: Project[] = [
   },
   {
     id: "residence-farmanieh",
+    riskLevel: "high",
     title: "پروژه رزیدنس فرمانیه",
     location: "فرمانیه، تهران",
     city: "تهران",
@@ -227,6 +235,7 @@ export const projects: Project[] = [
   },
   {
     id: "park-saadatabad",
+    riskLevel: "medium",
     title: "پروژه پارک سعادت‌آباد",
     location: "سعادت‌آباد، تهران",
     city: "تهران",
@@ -248,6 +257,7 @@ export const projects: Project[] = [
   },
   {
     id: "vanila-niavaran",
+    riskLevel: "high",
     title: "پروژه وانیلا نیاوران",
     location: "نیاوران، تهران",
     city: "تهران",

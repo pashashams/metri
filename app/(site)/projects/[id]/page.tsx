@@ -28,6 +28,7 @@ import { BreadcrumbSchema, ProjectSchema } from "@/components/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getPublicProjectDetail, listPublicProjects } from "@/lib/api/server";
 import { mapProject, mapProjectCard } from "@/lib/api/mappers";
+import { RiskBadge } from "@/components/ui/RiskBadge";
 import { RISK_LEVELS, NOT_GUARANTEED, type RiskLevel } from "@/lib/content/risks";
 import { EXIT_MODELS, EXIT_MODELS_NOTE } from "@/lib/content/exit-models";
 
@@ -122,21 +123,6 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
   );
 }
 
-const RISK_DOT: Record<RiskLevel, string> = {
-  low: "bg-success",
-  medium: "bg-gold",
-  high: "bg-danger",
-};
-
-function RiskPill({ level }: { level: RiskLevel }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[12px] font-medium text-foreground">
-      <span className={`h-2 w-2 rounded-full ${RISK_DOT[level]}`} />
-      {RISK_LEVELS[level].label}
-    </span>
-  );
-}
-
 /** Dossier fact tile — shows a labeled figure with a graceful em-dash fallback. */
 function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
@@ -184,7 +170,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
               <Badge tone={project.status === "completed" ? "muted" : project.status === "new" ? "new" : "success"}>
                 {project.status === "completed" ? "تکمیل شده" : project.status === "new" ? "جدید" : "در حال تأمین"}
               </Badge>
-              <RiskPill level={risk} />
+              <RiskBadge level={risk} />
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[14px] text-muted">
               <span className="flex items-center gap-1.5">
@@ -399,7 +385,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
           <section className="mt-10 rounded-[var(--radius-lg)] border border-warning-border/60 bg-warning-bg p-6 sm:p-7">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-[17px] font-extrabold text-foreground">ریسک و افشای اطلاعات</h2>
-              <RiskPill level={risk} />
+              <RiskBadge level={risk} />
             </div>
             <p className="mt-3 text-[13.5px] leading-7 text-muted">{RISK_LEVELS[risk].description}</p>
             <div className="mt-5">
@@ -454,7 +440,7 @@ export default async function ProjectDetailPage({ params }: { params: { id: stri
               <span className="flex items-center gap-1.5 text-[12.5px] text-muted">
                 <HardHat className="h-4 w-4" strokeWidth={1.7} /> سطح ریسک
               </span>
-              <RiskPill level={risk} />
+              <RiskBadge level={risk} />
             </div>
 
             <div className="mt-6 space-y-2">
