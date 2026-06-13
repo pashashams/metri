@@ -31,6 +31,8 @@ export const ENDPOINTS = {
     summary: "melkmetri_core.api.wallet.get_wallet_summary",
     transactions: "melkmetri_core.api.wallet.get_wallet_transactions",
     mockTopup: "melkmetri_core.api.wallet.create_mock_topup",
+    requestWithdrawal: "melkmetri_core.api.wallet.request_withdrawal",
+    listWithdrawals: "melkmetri_core.api.wallet.list_withdrawals",
   },
   documents: {
     listUser: "melkmetri_core.api.documents.list_user_documents",

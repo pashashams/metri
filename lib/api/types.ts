@@ -166,6 +166,28 @@ export interface WalletTransaction {
   postingDate: string | null;
 }
 
+export type WithdrawalStatus = "Pending" | "Confirmed" | "Failed" | "Cancelled" | "Refunded";
+
+export interface WithdrawalRequest {
+  name: string;
+  amount: number;
+  status: WithdrawalStatus;
+  paymentMethod: string;
+  requestedAt: string | null;
+  /** Set only once finance settles (confirms) the request. */
+  settledAt: string | null;
+  cancelledAt: string | null;
+  failedAt: string | null;
+  failureReason: string | null;
+}
+
+export interface WithdrawalResult {
+  request: WithdrawalRequest;
+  balance: number;
+  pendingWithdrawalTotal: number;
+  availableToWithdraw: number;
+}
+
 /* ----------------------------- Investment -------------------------------- */
 
 export interface InvestmentOrder {

@@ -51,6 +51,29 @@ def get_wallet_summary(investor_profile: str) -> dict:
 	}
 
 
+def get_pending_withdrawal_total(investor_profile: str) -> float:
+	"""Sum of the investor's Pending withdrawal requests.
+
+	Withdrawal requests do NOT debit the Wallet Ledger when submitted (a debit
+	is only posted when finance settles them). To stop a user from requesting
+	more than they hold, this reserved total is subtracted from the balance when
+	computing the available-to-withdraw amount.
+	"""
+	rows = frappe.get_all(
+		"Payment Transaction",
+		filters={
+			"investor_profile": investor_profile,
+			"transaction_type": "Withdrawal",
+			"status": "Pending",
+		},
+		fields=["amount"],
+	)
+	total = Decimal("0")
+	for row in rows:
+		total += Decimal(str(flt(row.amount)))
+	return flt(total)
+
+
 def create_wallet_ledger_entry(
 	investor_profile: str,
 	entry_type: str,

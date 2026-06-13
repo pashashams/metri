@@ -1,22 +1,72 @@
 "use client";
 
-import { useState } from "react";
-import { Wallet, Plus, ArrowUpRight, ArrowDownRight, Hash, CreditCard, Loader2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  Wallet,
+  Plus,
+  ArrowUpRight,
+  ArrowDownRight,
+  ArrowDownToLine,
+  Hash,
+  CreditCard,
+  Loader2,
+  CheckCircle2,
+} from "lucide-react";
 
-import { toman, cn } from "@/lib/utils";
+import { toman, cn, faNum } from "@/lib/utils";
 import { Badge } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/Button";
 import { Panel } from "@/components/dashboard/widgets";
-import { ApiGate, ApiErrorState } from "@/components/ui/ApiStates";
-import { useWalletSummary, useWalletTransactions, createMockTopup } from "@/hooks/use-wallet";
+import { ApiGate, ApiErrorState, LoadingState } from "@/components/ui/ApiStates";
+import {
+  useWalletSummary,
+  useWalletTransactions,
+  useWithdrawals,
+  createMockTopup,
+  requestWithdrawal,
+} from "@/hooks/use-wallet";
 import { mapTransaction } from "@/lib/api/mappers";
+import type { WithdrawalRequest, WithdrawalStatus } from "@/lib/api/types";
 import { toPersianError } from "@/lib/api/errors";
+
+/** Convert Persian/Arabic digits to ASCII and strip non-numeric characters. */
+function parseAmount(raw: string): number {
+  const ascii = raw
+    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+    .replace(/[^\d]/g, "");
+  return ascii ? Number(ascii) : 0;
+}
+
+const WITHDRAWAL_STATUS: Record<WithdrawalStatus, { label: string; tone: "success" | "muted" | "warning" }> = {
+  Pending: { label: "در انتظار بررسی", tone: "warning" },
+  Confirmed: { label: "تسویه‌شده", tone: "success" },
+  Cancelled: { label: "لغو شده", tone: "muted" },
+  Failed: { label: "ناموفق", tone: "warning" },
+  Refunded: { label: "بازگشت داده شد", tone: "muted" },
+};
 
 export function WalletView() {
   const summary = useWalletSummary();
   const txns = useWalletTransactions({ page: 1, page_size: 20 });
+  const withdrawals = useWithdrawals({ page: 1, page_size: 20 });
   const [topupBusy, setTopupBusy] = useState(false);
   const [topupErr, setTopupErr] = useState<string | null>(null);
+
+  // Withdrawal form state.
+  const [wdAmount, setWdAmount] = useState("");
+  const [wdBusy, setWdBusy] = useState(false);
+  const [wdErr, setWdErr] = useState<string | null>(null);
+  const [wdOk, setWdOk] = useState<string | null>(null);
+
+  const wdItems = withdrawals.data?.items ?? [];
+  const pendingWithdrawalTotal = useMemo(
+    () =>
+      (withdrawals.data?.items ?? [])
+        .filter((w) => w.status === "Pending")
+        .reduce((acc, w) => acc + w.amount, 0),
+    [withdrawals.data],
+  );
 
   async function handleTopup() {
     setTopupErr(null);
@@ -29,6 +79,27 @@ export function WalletView() {
       setTopupErr(toPersianError(err));
     } finally {
       setTopupBusy(false);
+    }
+  }
+
+  async function handleWithdraw() {
+    setWdErr(null);
+    setWdOk(null);
+    const amount = parseAmount(wdAmount);
+    if (amount <= 0) {
+      setWdErr("مبلغ برداشت را وارد کنید.");
+      return;
+    }
+    setWdBusy(true);
+    try {
+      await requestWithdrawal(amount, `withdraw-${Date.now()}`);
+      setWdOk("درخواست برداشت ثبت شد و پس از بررسی مالی تسویه می‌شود.");
+      setWdAmount("");
+      withdrawals.refetch();
+    } catch (err) {
+      setWdErr(toPersianError(err));
+    } finally {
+      setWdBusy(false);
     }
   }
 
@@ -84,6 +155,72 @@ export function WalletView() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Withdrawal: request form + requests list */}
+      <div className="grid gap-5 lg:grid-cols-[1fr_1.3fr]">
+        <Panel title="برداشت وجه" bodyClassName="space-y-4">
+          <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-border bg-surface-muted px-4 py-3">
+            <span className="text-[12.5px] text-muted">موجودی قابل برداشت</span>
+            <span className="text-[15px] font-extrabold text-foreground tnum">
+              {toman(Math.max(0, s.balance - pendingWithdrawalTotal))}
+            </span>
+          </div>
+          <div>
+            <label htmlFor="wd-amount" className="label">
+              مبلغ برداشت (تومان)
+            </label>
+            <input
+              id="wd-amount"
+              className="input tnum"
+              inputMode="numeric"
+              placeholder="مثال: ۵۰,۰۰۰,۰۰۰"
+              value={wdAmount}
+              onChange={(e) => setWdAmount(e.target.value)}
+            />
+          </div>
+          <Button className="w-full" onClick={handleWithdraw} disabled={wdBusy}>
+            {wdBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowDownToLine className="h-4 w-4" strokeWidth={1.9} />}
+            ثبت درخواست برداشت
+          </Button>
+          {wdOk && (
+            <p className="flex items-start gap-2 rounded-[var(--radius-sm)] border border-success/25 bg-success/10 px-3 py-2.5 text-[12.5px] leading-6 text-success">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.9} />
+              {wdOk}
+            </p>
+          )}
+          {wdErr && <p className="text-[12px] text-danger">{wdErr}</p>}
+          <p className="text-[11.5px] leading-5 text-muted">
+            برداشت آنی نیست؛ مبلغ پس از بررسی مالی به حساب بانکی ثبت‌شدهٔ شما واریز می‌شود.
+          </p>
+        </Panel>
+
+        <Panel title="درخواست‌های برداشت" bodyClassName="p-0">
+          {withdrawals.loading ? (
+            <div className="p-6"><LoadingState rows={2} /></div>
+          ) : withdrawals.error ? (
+            <div className="p-6"><ApiErrorState message={withdrawals.error} onRetry={withdrawals.refetch} /></div>
+          ) : wdItems.length === 0 ? (
+            <p className="px-5 py-10 text-center text-[13px] text-muted">درخواست برداشتی ثبت نشده است.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {wdItems.map((w: WithdrawalRequest) => {
+                const meta = WITHDRAWAL_STATUS[w.status];
+                return (
+                  <li key={w.name} className="flex items-center justify-between gap-3 px-5 py-4">
+                    <div>
+                      <div className="text-[14px] font-bold text-foreground tnum">{toman(w.amount)}</div>
+                      <div className="mt-0.5 text-[11.5px] text-muted tnum">
+                        {w.settledAt ? `تسویه: ${w.settledAt}` : w.requestedAt ? `ثبت: ${w.requestedAt}` : ""}
+                      </div>
+                    </div>
+                    <Badge tone={meta.tone}>{meta.label}</Badge>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Panel>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">

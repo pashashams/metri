@@ -39,3 +39,53 @@ class TestWalletApi(FrappeTestCase):
 		self.assertTrue(res["ok"])
 		self.assertEqual(len(res["data"]["items"]), 2)
 		self.assertEqual(res["data"]["pagination"]["total"], 5)
+
+	def test_request_withdrawal_creates_pending_no_debit(self):
+		investor = make_investor("wal_wd", "9300000010")
+		topup(investor, 5000)
+		with as_user(investor.user):
+			res = wallet.request_withdrawal(amount=2000)
+			self.assertTrue(res["ok"])
+			self.assertEqual(res["data"]["request"]["status"], "Pending")
+			# Wallet is NOT debited on request; balance is unchanged, but the
+			# reserved amount reduces what's still available to withdraw.
+			summary = wallet.get_wallet_summary()
+		self.assertEqual(summary["data"]["balance"], 5000)
+		self.assertEqual(res["data"]["availableToWithdraw"], 3000)
+
+	def test_request_withdrawal_rejects_over_balance(self):
+		investor = make_investor("wal_we", "9300000011")
+		topup(investor, 1000)
+		with as_user(investor.user):
+			res = wallet.request_withdrawal(amount=2000)
+		self.assertFalse(res["ok"])
+		self.assertEqual(res["error"]["code"], "INSUFFICIENT_BALANCE")
+
+	def test_request_withdrawal_reserves_pending(self):
+		investor = make_investor("wal_wf", "9300000012")
+		topup(investor, 1000)
+		with as_user(investor.user):
+			first = wallet.request_withdrawal(amount=700)
+			self.assertTrue(first["ok"])
+			# 700 is reserved -> only 300 remains available; 400 must be rejected.
+			second = wallet.request_withdrawal(amount=400)
+		self.assertFalse(second["ok"])
+		self.assertEqual(second["error"]["code"], "INSUFFICIENT_BALANCE")
+
+	def test_request_withdrawal_requires_kyc(self):
+		investor = make_investor("wal_wg", "9300000013", kyc_status="Pending")
+		topup(investor, 5000)
+		with as_user(investor.user):
+			res = wallet.request_withdrawal(amount=1000)
+		self.assertFalse(res["ok"])
+		self.assertEqual(res["error"]["code"], "KYC_REQUIRED")
+
+	def test_list_withdrawals_own_only(self):
+		investor = make_investor("wal_wh", "9300000014")
+		topup(investor, 5000)
+		with as_user(investor.user):
+			wallet.request_withdrawal(amount=1000)
+			res = wallet.list_withdrawals()
+		self.assertTrue(res["ok"])
+		self.assertEqual(res["data"]["pagination"]["total"], 1)
+		self.assertEqual(res["data"]["items"][0]["amount"], 1000)
