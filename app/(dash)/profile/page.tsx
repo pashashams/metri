@@ -1,7 +1,7 @@
 import { DashPageHeader } from "@/components/dashboard/widgets";
 import { ProfileView } from "@/components/dashboard/ProfileView";
 
-export const metadata = { title: "پروفایل | ملک متری" };
+export const metadata = { title: "پروفایل | متری" };
 
 export default function ProfilePage() {
   return (

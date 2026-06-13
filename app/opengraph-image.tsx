@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/seo/metadata";
  * Implemented as a dependency-free SVG rather than `next/og`/@vercel/og: the
  * latter resolves bundled font assets via the filesystem and throws at build
  * time when the project lives under a non-ASCII directory (this repo:
- * «ملک متری»). An SVG renders the same premium black-on-white brand card,
+ * a non-ASCII brand name). An SVG renders the same premium black-on-white brand card,
  * builds anywhere, and needs no network or font fetch. If a rasterized PNG is
  * required for a specific scraper later, swap this for a `next/og` route once
  * the app builds from an ASCII path (e.g. the production container).
@@ -30,7 +30,7 @@ export default function Image() {
     <rect x="55" y="40" width="22" height="66" rx="6" fill="#ffffff"/>
     <rect x="84" y="76" width="22" height="30" rx="6" fill="#ffffff"/>
   </g>
-  <text x="600" y="408" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="92" font-weight="700" fill="#080808" direction="rtl">ملک متری</text>
+  <text x="600" y="408" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="92" font-weight="700" fill="#080808" direction="rtl">متری</text>
   <text x="600" y="474" text-anchor="middle" font-family="Vazirmatn, Tahoma, Arial, sans-serif" font-size="34" fill="#6f6f6f" direction="rtl">سرمایه‌گذاری متری در املاک</text>
 </svg>`;
 

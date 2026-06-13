@@ -1,7 +1,7 @@
 import { DashPageHeader } from "@/components/dashboard/widgets";
 import { SettingsView } from "@/components/dashboard/SettingsView";
 
-export const metadata = { title: "تنظیمات | ملک متری" };
+export const metadata = { title: "تنظیمات | متری" };
 
 export default function SettingsPage() {
   return (

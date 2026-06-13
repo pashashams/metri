@@ -98,7 +98,7 @@ export function PublicFooter() {
 
       <div className="border-t border-border">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-center text-[13px] text-muted sm:flex-row sm:text-right">
-          <span>تمامی حقوق این وب‌سایت متعلق به ملک متری است.</span>
+          <span>تمامی حقوق این وب‌سایت متعلق به متری است.</span>
           <span className="tnum">۱۴۰۳ © melkmetri.com</span>
         </div>
       </div>

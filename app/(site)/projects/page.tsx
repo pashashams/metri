@@ -36,7 +36,7 @@ export default async function ProjectsPage() {
       <CollectionSchema
         name="پروژه‌های سرمایه‌گذاری"
         path="/projects"
-        description="فهرست پروژه‌های سرمایه‌گذاری متری ملک متری."
+        description="فهرست پروژه‌های سرمایه‌گذاری متری در ملک."
         items={projects.map((p) => ({ name: p.title, path: `/projects/${p.id}` }))}
       />
       <div className="max-w-2xl">

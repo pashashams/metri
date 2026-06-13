@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 export const metadata = buildMetadata({
   title: "پرسش‌های متداول",
   description:
-    "پاسخ پرسش‌های رایج درباره سرمایه‌گذاری متری، مالکیت، پرداخت و قوانین ملک متری.",
+    "پاسخ پرسش‌های رایج درباره سرمایه‌گذاری متری، مالکیت، پرداخت و قوانین متری.",
   path: "/faq",
 });
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * Architectural square monogram for «ملک متری».
+ * Architectural square monogram for «متری».
  * Minimal black building-block mark — stacked windows inside a rounded square.
  */
 export function LogoMark({ className }: { className?: string }) {
@@ -45,7 +45,7 @@ export function Logo({
     <Link href={href} className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className="h-9 w-9" />
       <span className={cn("text-lg font-extrabold tracking-tight text-foreground", textClassName)}>
-        ملک متری
+        متری
       </span>
     </Link>
   );

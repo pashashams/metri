@@ -1,7 +1,7 @@
 import { DashPageHeader } from "@/components/dashboard/widgets";
 import { ReportsView } from "@/components/dashboard/DocsReportsView";
 
-export const metadata = { title: "گزارش‌ها | ملک متری" };
+export const metadata = { title: "گزارش‌ها | متری" };
 
 export default function ReportsPage() {
   return (

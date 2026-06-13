@@ -2,7 +2,7 @@ import { DashPageHeader } from "@/components/dashboard/widgets";
 import { Badge } from "@/components/ui/primitives";
 import { SecondaryMarketView } from "@/components/dashboard/SecondaryMarketView";
 
-export const metadata = { title: "بازار ثانویه | ملک متری" };
+export const metadata = { title: "بازار ثانویه | متری" };
 
 export default function SecondaryMarketPage() {
   return (

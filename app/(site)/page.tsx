@@ -80,7 +80,7 @@ export default async function HomePage() {
           <div className="flex flex-col gap-6">
             <SectionHeader
               title="سوالات متداول"
-              description="پاسخ پرسش‌های رایج درباره سرمایه‌گذاری متری در ملک متری."
+              description="پاسخ پرسش‌های رایج درباره سرمایه‌گذاری متری در ملک."
               action={<FaqViewAllAction />}
             />
             <FaqSupportCard />

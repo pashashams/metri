@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 export const metadata = buildMetadata({
   title: "تماس با ما",
   description:
-    "برای مشاوره سرمایه‌گذاری، پشتیبانی یا هر پرسشی با کارشناسان ملک متری در ارتباط باشید.",
+    "برای مشاوره سرمایه‌گذاری، پشتیبانی یا هر پرسشی با کارشناسان متری در ارتباط باشید.",
   path: "/contact",
 });
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
       <div className="max-w-2xl">
         <h1 className="text-[30px] font-extrabold tracking-tight text-foreground sm:text-[36px]">تماس با ما</h1>
         <p className="mt-3 text-[15px] leading-7 text-muted">
-          برای مشاوره سرمایه‌گذاری، پشتیبانی یا هر پرسشی با ما در ارتباط باشید. کارشناسان ملک متری پاسخ‌گوی شما هستند.
+          برای مشاوره سرمایه‌گذاری، پشتیبانی یا هر پرسشی با ما در ارتباط باشید. کارشناسان متری پاسخ‌گوی شما هستند.
         </p>
       </div>
 

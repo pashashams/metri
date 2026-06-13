@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 export const metadata = buildMetadata({
   title: "مجله",
   description:
-    "تحلیل بازار مسکن، راهنمای سرمایه‌گذاری و آموزش مالکیت متری؛ همه در مجله ملک متری.",
+    "تحلیل بازار مسکن، راهنمای سرمایه‌گذاری و آموزش مالکیت متری؛ همه در مجله متری.",
   path: "/magazine",
 });
 
@@ -27,7 +27,7 @@ export default function MagazinePage() {
       />
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
-          <h1 className="text-[30px] font-extrabold tracking-tight text-foreground sm:text-[36px]">مجله ملک متری</h1>
+          <h1 className="text-[30px] font-extrabold tracking-tight text-foreground sm:text-[36px]">مجله متری</h1>
           <p className="mt-3 text-[15px] leading-7 text-muted">
             تحلیل بازار مسکن، راهنمای سرمایه‌گذاری و آموزش مالکیت متری؛ همه در یک‌جا.
           </p>

@@ -3,7 +3,7 @@ import { Home, Search } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata = {
-  title: "صفحه یافت نشد | ملک متری",
+  title: "صفحه یافت نشد | متری",
   robots: { index: false, follow: false },
 };
 

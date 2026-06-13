@@ -99,7 +99,7 @@ const STATS = [
 export function Stats() {
   return (
     <section className="container-x pt-20 sm:pt-24">
-      <SectionHeader title="ملک متری در یک نگاه" description="ارقامی که اعتماد هزاران سرمایه‌گذار را نشان می‌دهد." />
+      <SectionHeader title="متری در یک نگاه" description="ارقامی که اعتماد هزاران سرمایه‌گذار را نشان می‌دهد." />
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STATS.map((s) => (
           <StatCard key={s.label} icon={s.icon} value={s.value} label={s.label} />
@@ -235,7 +235,7 @@ export function FinalCta() {
               گام بعدی شما
             </span>
             <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-[30px]">
-              آینده سرمایه‌گذاری خود را با ملک متری بسازید
+              آینده سرمایه‌گذاری خود را با متری بسازید
             </h2>
             <p className="mt-3 max-w-md text-[15px] leading-7 text-muted">
               در پروژه‌های معتبر ملکی، امن و شفاف سرمایه‌گذاری کنید.
@@ -283,7 +283,7 @@ export function FaqSupportCard() {
       </div>
       <h3 className="mt-4 text-[15.5px] font-bold text-foreground">پاسخ خود را پیدا نکردید؟</h3>
       <p className="mt-2.5 text-[13.5px] leading-7 text-muted">
-        کارشناسان ملک متری آماده پاسخگویی به شما هستند.
+        کارشناسان متری آماده پاسخگویی به شما هستند.
       </p>
       <ButtonLink href="/contact" variant="outline" size="sm" className="mt-5 rounded-[12px]">
         تماس با پشتیبانی

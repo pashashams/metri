@@ -11,7 +11,7 @@ export default function RegisterPage() {
       </p>
 
       <div className="mt-5 rounded-[var(--radius-sm)] border border-border bg-surface-soft px-4 py-3 text-[12.5px] leading-6 text-muted">
-        ثبت‌نام خودکار به‌زودی فعال می‌شود. در حال حاضر حساب‌های کاربری توسط تیم ملک متری ایجاد می‌شوند؛ اگر حساب دارید
+        ثبت‌نام خودکار به‌زودی فعال می‌شود. در حال حاضر حساب‌های کاربری توسط تیم متری ایجاد می‌شوند؛ اگر حساب دارید
         <Link href="/auth/login" className="mx-1 font-semibold text-foreground hover:underline">وارد شوید</Link>.
       </div>
 
@@ -48,7 +48,7 @@ export default function RegisterPage() {
         <label className="flex items-start gap-2.5 text-[13px] leading-6 text-muted">
           <input type="checkbox" className="mt-1 h-4 w-4 rounded border-border-strong accent-foreground" />
           <span>
-            <Link href="/faq" className="font-semibold text-foreground hover:underline">قوانین و مقررات</Link> و سیاست حریم خصوصی ملک متری را می‌پذیرم.
+            <Link href="/faq" className="font-semibold text-foreground hover:underline">قوانین و مقررات</Link> و سیاست حریم خصوصی متری را می‌پذیرم.
           </span>
         </label>
 

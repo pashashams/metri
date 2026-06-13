@@ -2,7 +2,7 @@ import { ShieldCheck, Lock } from "lucide-react";
 import { DashPageHeader } from "@/components/dashboard/widgets";
 import { DocumentsView } from "@/components/dashboard/DocsReportsView";
 
-export const metadata = { title: "اسناد | ملک متری" };
+export const metadata = { title: "اسناد | متری" };
 
 export default function DocumentsPage() {
   return (

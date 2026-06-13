@@ -24,13 +24,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className="w-full max-w-[400px]">{children}</div>
         </div>
         <p className="text-center text-[12px] text-muted-foreground">
-          تمامی حقوق این وب‌سایت متعلق به ملک متری است.
+          تمامی حقوق این وب‌سایت متعلق به متری است.
         </p>
       </div>
 
       {/* Visual side */}
       <div className="relative hidden overflow-hidden lg:block">
-        <PropertyImage src={IMAGES.hero} alt="ملک متری" className="absolute inset-0 h-full w-full" />
+        <PropertyImage src={IMAGES.hero} alt="متری" className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-10 text-primary-foreground">
           <h2 className="text-[26px] font-extrabold leading-snug">

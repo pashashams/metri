@@ -1,7 +1,7 @@
 import { DashPageHeader } from "@/components/dashboard/widgets";
 import { WalletView } from "@/components/dashboard/WalletView";
 
-export const metadata = { title: "کیف پول | ملک متری" };
+export const metadata = { title: "کیف پول | متری" };
 
 export default function WalletPage() {
   return (

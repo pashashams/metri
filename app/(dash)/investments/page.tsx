@@ -1,7 +1,7 @@
 import { DashPageHeader } from "@/components/dashboard/widgets";
 import { InvestmentsView } from "@/components/dashboard/InvestmentsView";
 
-export const metadata = { title: "سرمایه‌گذاری‌ها | ملک متری" };
+export const metadata = { title: "سرمایه‌گذاری‌ها | متری" };
 
 export default function InvestmentsPage() {
   return (
