@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Minus, Plus, Check, Wallet, CreditCard, ShieldCheck, ArrowRight, ArrowLeft, Loader2, PartyPopper } from "lucide-react";
+import { Minus, Plus, Check, Wallet, CreditCard, ShieldCheck, ShieldAlert, AlertTriangle, ArrowRight, ArrowLeft, Loader2, PartyPopper, Printer } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { toman, faNum, faPercent, cn } from "@/lib/utils";
 import { Button, ButtonLink } from "@/components/ui/Button";
@@ -10,6 +10,8 @@ import { PropertyImage } from "@/components/ui/PropertyImage";
 import { ProgressBar } from "@/components/ui/primitives";
 import { createInvestmentOrder, createInvestmentPayment, confirmMockPayment } from "@/hooks/use-investment";
 import { useWalletSummary } from "@/hooks/use-wallet";
+import { useAuth } from "@/hooks/use-auth";
+import { buildPurchaseBreakdown } from "@/lib/fees/calculate-fees";
 import { toPersianError } from "@/lib/api/errors";
 
 const STEPS = ["انتخاب متراژ", "بررسی مبلغ", "تأیید قوانین", "پرداخت"];
@@ -37,16 +39,33 @@ export function InvestFlow({ project, projectName }: { project: Project; project
   const wallet = useWalletSummary();
   const walletBalance = wallet.data?.balance ?? null;
 
-  // Local figures are for display only — the backend returns the authoritative amount.
-  const total = meters * project.pricePerMeter;
-  const fee = Math.round(total * 0.005);
-  const grand = total + fee;
+  const auth = useAuth();
+  const authed = Boolean(auth.data?.isAuthenticated);
+  // KYC must be Approved to invest; only enforce once auth has loaded.
+  const kycApproved = auth.data?.kycStatus === "Approved";
+  const kycResolved = !auth.loading && Boolean(auth.data);
+
+  // Display figures come from the shared fee config so the amount shown here
+  // matches the published schedule AND the backend (purchase fee is 0). The
+  // receipt then shows the backend's authoritative payableAmount.
+  const breakdown = buildPurchaseBreakdown(meters, project.pricePerMeter);
+  const total = breakdown.gross;
+  const fee = breakdown.fee;
+  const grand = breakdown.payable;
   const canNext = step === 2 ? agreed : true;
 
   async function handleConfirm() {
     setErrorMsg(null);
     if (!projectName) {
       setErrorMsg("این پروژه در حالت نمایشی است و امکان پرداخت واقعی وجود ندارد.");
+      return;
+    }
+    if (kycResolved && !authed) {
+      setErrorMsg("برای سرمایه‌گذاری ابتدا وارد حساب خود شوید.");
+      return;
+    }
+    if (kycResolved && authed && !kycApproved) {
+      setErrorMsg("برای سرمایه‌گذاری، احراز هویت شما باید تأیید شده باشد.");
       return;
     }
     setSubmitting(true);
@@ -82,17 +101,42 @@ export function InvestFlow({ project, projectName }: { project: Project; project
             </p>
             <div className="mx-auto mt-6 max-w-sm divide-y divide-border rounded-[var(--radius-md)] border border-border bg-surface text-right">
               <div className="flex items-center justify-between px-4 py-3 text-[13.5px]">
-                <span className="text-muted">مبلغ پرداخت‌شده</span>
-                <span className="font-bold text-foreground tnum">{toman(result.payableAmount)}</span>
+                <span className="text-muted">پروژه</span>
+                <span className="font-medium text-foreground">{project.title}</span>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3 text-[13.5px]">
+                <span className="text-muted">متراژ خریداری‌شده</span>
+                <span className="font-medium text-foreground tnum">{faNum(meters, 1)} متر</span>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3 text-[13.5px]">
+                <span className="text-muted">مبلغ سرمایه‌گذاری</span>
+                <span className="font-medium text-foreground tnum">{toman(total)}</span>
+              </div>
+              <div className="flex items-center justify-between px-4 py-3 text-[13.5px]">
+                <span className="text-muted">کارمزد خرید</span>
+                <span className="font-medium text-foreground tnum">{fee > 0 ? toman(fee) : "بدون کارمزد"}</span>
+              </div>
+              <div className="flex items-center justify-between bg-surface-soft px-4 py-3 text-[14px]">
+                <span className="font-bold text-foreground">مبلغ پرداخت‌شده</span>
+                <span className="font-extrabold text-foreground tnum">{toman(result.payableAmount)}</span>
               </div>
               <div className="flex items-center justify-between px-4 py-3 text-[13.5px]">
                 <span className="text-muted">شماره سفارش</span>
                 <span className="font-medium text-foreground tnum">{result.orderName}</span>
               </div>
+              {result.ownershipLot && (
+                <div className="flex items-center justify-between px-4 py-3 text-[13.5px]">
+                  <span className="text-muted">شناسهٔ مالکیت</span>
+                  <span className="font-medium text-foreground tnum">{result.ownershipLot}</span>
+                </div>
+              )}
             </div>
-            <div className="mt-6 flex items-center justify-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <ButtonLink href="/dashboard" size="md">مشاهده داشبورد</ButtonLink>
-              <ButtonLink href="/wallet" variant="outline" size="md">کیف پول</ButtonLink>
+              <ButtonLink href="/investments" variant="outline" size="md">دارایی‌های من</ButtonLink>
+              <button type="button" onClick={() => window.print()} className="btn-ghost btn-md">
+                <Printer className="h-4 w-4" strokeWidth={1.8} /> چاپ رسید
+              </button>
             </div>
           </div>
         ) : (
@@ -164,7 +208,7 @@ export function InvestFlow({ project, projectName }: { project: Project; project
                   { l: "متراژ انتخابی", v: `${faNum(meters, 1)} متر` },
                   { l: "قیمت هر متر", v: toman(project.pricePerMeter) },
                   { l: "مبلغ سرمایه‌گذاری", v: toman(total) },
-                  { l: "کارمزد خدمات (۰.۵٪)", v: toman(fee) },
+                  { l: "کارمزد خرید", v: fee > 0 ? toman(fee) : "بدون کارمزد" },
                 ].map((r) => (
                   <div key={r.l} className="flex items-center justify-between px-4 py-3.5 text-[13.5px]">
                     <span className="text-muted">{r.l}</span>
@@ -179,6 +223,16 @@ export function InvestFlow({ project, projectName }: { project: Project; project
               <div className="mt-4 flex items-center justify-between rounded-[var(--radius-md)] border border-success/30 bg-success/5 p-4 text-[13px]">
                 <span className="text-muted">بازده مورد انتظار سالانه</span>
                 <span className="font-bold text-success tnum">{faPercent(project.expectedReturn)}</span>
+              </div>
+              <div className="mt-4 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-warning-border/60 bg-warning-bg p-4 text-[12.5px] leading-6 text-muted">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={1.8} />
+                <span>
+                  بازده مورد انتظار تضمین‌شده نیست و نقدشوندگی فوری وجود ندارد. پیش از تأیید،{" "}
+                  <Link href="/risks" className="font-semibold text-foreground hover:underline">
+                    ریسک‌ها
+                  </Link>{" "}
+                  را مطالعه کنید.
+                </span>
               </div>
             </div>
           )}
@@ -206,6 +260,27 @@ export function InvestFlow({ project, projectName }: { project: Project; project
             <div>
               <h2 className="text-[18px] font-extrabold text-foreground">روش پرداخت</h2>
               <p className="mt-1.5 text-[13.5px] text-muted">روش پرداخت مبلغ {toman(grand)} را انتخاب کنید.</p>
+
+              {kycResolved && !authed && (
+                <div className="mt-5 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-warning-border/60 bg-warning-bg p-4 text-[13px] leading-6 text-muted">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={1.8} />
+                  <span>
+                    برای تکمیل سرمایه‌گذاری ابتدا{" "}
+                    <Link href="/auth/login" className="font-semibold text-foreground hover:underline">وارد حساب</Link>{" "}
+                    خود شوید.
+                  </span>
+                </div>
+              )}
+              {kycResolved && authed && !kycApproved && (
+                <div className="mt-5 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-warning-border/60 bg-warning-bg p-4 text-[13px] leading-6 text-muted">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={1.8} />
+                  <span>
+                    برای سرمایه‌گذاری، احراز هویت شما باید تأیید شده باشد.{" "}
+                    <Link href="/profile" className="font-semibold text-foreground hover:underline">تکمیل احراز هویت</Link>
+                  </span>
+                </div>
+              )}
+
               <div className="mt-5 space-y-3">
                 <button onClick={() => setMethod("wallet")} className={cn("flex w-full items-center justify-between rounded-[var(--radius-md)] border p-4 text-right transition-colors", method === "wallet" ? "border-foreground bg-surface-soft" : "border-border hover:bg-surface-muted")}>
                   <div className="flex items-center gap-3">
@@ -256,7 +331,10 @@ export function InvestFlow({ project, projectName }: { project: Project; project
                 مرحله بعد <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
               </Button>
             ) : (
-              <Button onClick={handleConfirm} disabled={submitting}>
+              <Button
+                onClick={handleConfirm}
+                disabled={submitting || (kycResolved && (!authed || !kycApproved))}
+              >
                 {submitting ? (
                   <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.8} /> در حال پردازش…</>
                 ) : (
