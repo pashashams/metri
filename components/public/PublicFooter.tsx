@@ -9,26 +9,26 @@ const COLS = [
       { label: "خانه", href: "/" },
       { label: "پروژه‌ها", href: "/projects" },
       { label: "سرمایه‌گذاری", href: "/dashboard" },
-      { label: "چگونه کار می‌کند", href: "/#how" },
+      { label: "چگونه کار می‌کند", href: "/how-it-works" },
       { label: "مجله", href: "/magazine" },
+    ],
+  },
+  {
+    title: "شفافیت",
+    links: [
+      { label: "کارمزدها", href: "/fees" },
+      { label: "ریسک‌ها", href: "/risks" },
+      { label: "مجوزها و اعتماد", href: "/licenses" },
+      { label: "پرسش‌های متداول", href: "/faq" },
     ],
   },
   {
     title: "پشتیبانی",
     links: [
-      { label: "پرسش‌های متداول", href: "/faq" },
       { label: "تماس با ما", href: "/contact" },
-      { label: "راهنمای سرمایه‌گذاری", href: "/magazine" },
-      { label: "پشتیبانی آنلاین", href: "/contact" },
-    ],
-  },
-  {
-    title: "اطلاعات",
-    links: [
-      { label: "درباره ما", href: "/contact" },
+      { label: "راهنمای سرمایه‌گذاری", href: "/how-it-works" },
       { label: "قوانین و مقررات", href: "/faq" },
       { label: "سیاست حریم خصوصی", href: "/faq" },
-      { label: "شرایط استفاده", href: "/faq" },
     ],
   },
 ];

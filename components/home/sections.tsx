@@ -82,6 +82,15 @@ export function HowItWorks() {
           </div>
         ))}
       </div>
+      <div className="mt-8 flex justify-center">
+        <Link
+          href="/how-it-works"
+          className="inline-flex items-center gap-1.5 rounded-[12px] border border-border-strong bg-surface px-4 py-2.5 text-[13.5px] font-semibold text-foreground transition-colors hover:border-gold-line hover:text-gold"
+        >
+          راهنمای کامل سرمایه‌گذاری
+          <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
+        </Link>
+      </div>
     </section>
   );
 }

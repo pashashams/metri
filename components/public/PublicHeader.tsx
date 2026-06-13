@@ -13,7 +13,7 @@ const NAV = [
   { label: "خانه", href: "/" },
   { label: "پروژه‌ها", href: "/projects" },
   { label: "سرمایه‌گذاری", href: "/dashboard" },
-  { label: "چگونه کار می‌کند", href: "/#how" },
+  { label: "چگونه کار می‌کند", href: "/how-it-works" },
   { label: "مجله", href: "/magazine" },
   { label: "پرسش‌های متداول", href: "/faq" },
   { label: "تماس با ما", href: "/contact" },
