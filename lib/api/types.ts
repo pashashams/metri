@@ -280,12 +280,29 @@ export interface InvestorProfile {
   mobile: string | null;
   email: string | null;
   nationalId: string | null;
+  birthDate: string | null;
   investorType: string;
   kycStatus: string;
   riskAcceptance: boolean;
   isActive: boolean;
   bankAccountNumber: string | null;
   iban: string | null;
+}
+
+export interface KycVerificationSummary {
+  name: string;
+  status: string;
+  submitted_at: string | null;
+  reviewed_at: string | null;
+  rejection_reason: string | null;
+}
+
+export interface KycStatusResult {
+  kycStatus: string;
+  /** Backend-authoritative normalized state ("verified" | "pending" | …). */
+  state: import("./kyc").KycState;
+  birthDate: string | null;
+  latestVerification: KycVerificationSummary | null;
 }
 
 export interface AuthMe {

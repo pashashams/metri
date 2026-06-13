@@ -12,6 +12,7 @@ import {
   FileCheck2,
   Repeat,
   Settings,
+  ShieldCheck,
   LifeBuoy,
   Gift,
   Search,
@@ -35,6 +36,7 @@ const MENU = [
   { label: "گزارش‌ها", href: "/reports", icon: FileText },
   { label: "اسناد", href: "/documents", icon: FileCheck2 },
   { label: "بازار ثانویه", href: "/secondary-market", icon: Repeat },
+  { label: "احراز هویت", href: "/kyc", icon: ShieldCheck },
   { label: "تنظیمات", href: "/settings", icon: Settings },
 ];
 

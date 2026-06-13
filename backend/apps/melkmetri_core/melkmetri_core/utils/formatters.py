@@ -232,6 +232,7 @@ def serialize_profile(doc) -> dict:
 		"mobile": get("mobile"),
 		"email": get("email"),
 		"nationalId": get("national_id"),
+		"birthDate": get("birth_date"),
 		"investorType": get("investor_type"),
 		"kycStatus": get("kyc_status"),
 		"riskAcceptance": bool(get("risk_acceptance")),

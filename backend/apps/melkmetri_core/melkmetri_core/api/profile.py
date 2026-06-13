@@ -13,6 +13,26 @@ from melkmetri_core.utils.formatters import serialize_profile
 EDITABLE_FIELDS = ("mobile", "email", "bank_account_number", "iban", "risk_acceptance")
 
 
+def normalize_kyc_state(kyc_status: str | None, has_verification: bool) -> str:
+	"""Map the backend KYC status to the normalized frontend state.
+
+	- Approved      -> verified
+	- Rejected      -> rejected
+	- Needs Update  -> needs_update
+	- Pending       -> pending if a verification record exists, else not_started
+	- anything else -> not_started
+	"""
+	if kyc_status == "Approved":
+		return "verified"
+	if kyc_status == "Rejected":
+		return "rejected"
+	if kyc_status == "Needs Update":
+		return "needs_update"
+	if kyc_status == "Pending":
+		return "pending" if has_verification else "not_started"
+	return "not_started"
+
+
 @frappe.whitelist()
 @api_endpoint
 def get_current_profile():
@@ -53,5 +73,7 @@ def get_kyc_status():
 	)
 	return {
 		"kycStatus": profile.kyc_status,
+		"state": normalize_kyc_state(profile.kyc_status, bool(latest)),
+		"birthDate": profile.birth_date,
 		"latestVerification": latest[0] if latest else None,
 	}

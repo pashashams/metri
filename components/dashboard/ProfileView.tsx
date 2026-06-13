@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { User, Phone, Mail, CreditCard, BadgeCheck, ShieldCheck, Loader2, Check } from "lucide-react";
+import Link from "next/link";
+import { User, Phone, Mail, CreditCard, CalendarDays, BadgeCheck, ShieldCheck, Loader2, Check, ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/primitives";
@@ -10,8 +11,7 @@ import { ApiGate } from "@/components/ui/ApiStates";
 import { useProfile, updateProfile } from "@/hooks/use-profile";
 import { toPersianError } from "@/lib/api/errors";
 import { toFa } from "@/lib/utils";
-
-const KYC_FA: Record<string, string> = { Approved: "تأییدشده", Pending: "در انتظار بررسی", Rejected: "رد شده" };
+import { normalizeKycState, KYC_STATE_META } from "@/lib/api/kyc";
 
 function ReadField({ label, value, icon }: { label: string; value: string; icon?: React.ReactNode }) {
   return (
@@ -69,6 +69,8 @@ export function ProfileView() {
   const gate = ApiGate({ loading, error, errorCode, onRetry: refetch });
   if (gate) return gate;
   const p = data!;
+  const kycState = normalizeKycState(p.kycStatus);
+  const kycMeta = KYC_STATE_META[kycState];
 
   async function save() {
     setSaveErr(null);
@@ -103,21 +105,25 @@ export function ProfileView() {
         <div className="flex-1 text-center sm:text-right">
           <div className="flex items-center justify-center gap-2 sm:justify-start">
             <h2 className="text-[18px] font-extrabold text-foreground">{p.fullName}</h2>
-            {p.kycStatus === "Approved" && (
+            {kycMeta.isVerified && (
               <Badge tone="success"><BadgeCheck className="h-3 w-3" strokeWidth={2.5} /> احراز هویت شده</Badge>
             )}
           </div>
           <p className="mt-1 text-[13px] text-muted tnum">کد کاربری: {p.name}</p>
         </div>
-        <Badge tone={p.kycStatus === "Approved" ? "success" : p.kycStatus === "Rejected" ? "warning" : "muted"}>
-          وضعیت احراز هویت: {KYC_FA[p.kycStatus] ?? p.kycStatus}
-        </Badge>
+        <div className="flex flex-col items-center gap-2 sm:items-end">
+          <Badge tone={kycMeta.tone}>وضعیت احراز هویت: {kycMeta.label}</Badge>
+          <Link href="/kyc" className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-foreground hover:text-gold">
+            جزئیات احراز هویت <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} />
+          </Link>
+        </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Panel title="اطلاعات شخصی" bodyClassName="grid gap-4 sm:grid-cols-2">
           <ReadField label="نام و نام خانوادگی" value={p.fullName} icon={<User className="h-4 w-4" strokeWidth={1.7} />} />
           <ReadField label="کد ملی" value={toFa(p.nationalId ?? "")} icon={<CreditCard className="h-4 w-4" strokeWidth={1.7} />} />
+          <ReadField label="تاریخ تولد" value={toFa(p.birthDate ?? "")} icon={<CalendarDays className="h-4 w-4" strokeWidth={1.7} />} />
           <EditField label="شماره موبایل" value={mobile} onChange={setMobile} icon={<Phone className="h-4 w-4" strokeWidth={1.7} />} placeholder="09xxxxxxxxx" />
           <EditField label="ایمیل" value={email} onChange={setEmail} icon={<Mail className="h-4 w-4" strokeWidth={1.7} />} placeholder="email@example.com" />
         </Panel>

@@ -10,8 +10,7 @@ import { Panel } from "@/components/dashboard/widgets";
 import { ApiGate } from "@/components/ui/ApiStates";
 import { useProfile, updateProfile } from "@/hooks/use-profile";
 import { toPersianError } from "@/lib/api/errors";
-
-const KYC_FA: Record<string, string> = { Approved: "تأییدشده", Pending: "در انتظار بررسی", Rejected: "رد شده" };
+import { normalizeKycState, KYC_STATE_META } from "@/lib/api/kyc";
 
 function Row({ title, desc, control }: { title: string; desc: string; control: React.ReactNode }) {
   return (
@@ -69,14 +68,16 @@ export function SettingsView() {
         <Row
           title="احراز هویت (KYC)"
           desc="وضعیت بررسی مدارک هویتی شما"
-          control={
-            p.kycStatus === "Approved" ? (
-              <Badge tone="success"><BadgeCheck className="h-3 w-3" strokeWidth={2.5} /> {KYC_FA[p.kycStatus]}</Badge>
+          control={(() => {
+            const meta = KYC_STATE_META[normalizeKycState(p.kycStatus)];
+            return meta.isVerified ? (
+              <Badge tone="success"><BadgeCheck className="h-3 w-3" strokeWidth={2.5} /> {meta.label}</Badge>
             ) : (
-              <Badge tone={p.kycStatus === "Rejected" ? "warning" : "muted"}>{KYC_FA[p.kycStatus] ?? p.kycStatus}</Badge>
-            )
-          }
+              <Badge tone={meta.tone}>{meta.label}</Badge>
+            );
+          })()}
         />
+        <Row title="مشاهدهٔ احراز هویت" desc="وضعیت و اطلاعات لازم برای تأیید" control={<ButtonLink href="/kyc" variant="outline" size="sm">احراز هویت</ButtonLink>} />
         <Row title="ویرایش اطلاعات" desc="نام، ایمیل، موبایل و حساب بانکی" control={<ButtonLink href="/profile" variant="outline" size="sm">ویرایش پروفایل</ButtonLink>} />
       </Panel>
 

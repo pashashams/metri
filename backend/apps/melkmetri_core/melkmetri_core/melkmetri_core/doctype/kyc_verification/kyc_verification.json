@@ -71,7 +71,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "وضعیت بررسی",
-   "options": "Pending\nApproved\nRejected",
+   "options": "Pending\nApproved\nRejected\nNeeds Update",
    "reqd": 1
   },
   {
@@ -94,10 +94,10 @@
    "read_only": 1
   },
   {
-   "depends_on": "eval:doc.status=='Rejected'",
+   "depends_on": "eval:['Rejected','Needs Update'].includes(doc.status)",
    "fieldname": "rejection_reason",
    "fieldtype": "Small Text",
-   "label": "دلیل رد"
+   "label": "دلیل رد یا اصلاح"
   },
   {
    "fieldname": "notes",

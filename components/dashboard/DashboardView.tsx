@@ -1,6 +1,7 @@
 "use client";
 
-import { Wallet, TrendingUp, Banknote, Ruler, FileText, BarChart3, Repeat } from "lucide-react";
+import Link from "next/link";
+import { Wallet, TrendingUp, Banknote, Ruler, FileText, BarChart3, Repeat, ShieldAlert, ArrowLeft } from "lucide-react";
 
 import { toman, faNum, cn } from "@/lib/utils";
 import { shortToman } from "@/lib/utils";
@@ -12,6 +13,7 @@ import { ApiGate, EmptyState } from "@/components/ui/ApiStates";
 import { useDashboard } from "@/hooks/use-dashboard";
 import { mapHolding } from "@/lib/api/mappers";
 import { shortMonthLabel, formatPersianDate } from "@/lib/api/formatters";
+import { normalizeKycState, KYC_STATE_META } from "@/lib/api/kyc";
 import type { RecentActivity } from "@/lib/api/types";
 
 const DONUT_COLORS = ["#2b2b2b", "#8a8275", "#cfc6b4", "#7c8a7e", "#b9a88f", "#9aa0a6"];
@@ -46,8 +48,29 @@ export function DashboardView() {
   const holdings = d.activeInvestments.items.map(mapHolding);
   const activities = d.activities.items.slice(0, 6).map(activityToItem);
 
+  const kycState = normalizeKycState(s.user?.kycStatus);
+  const kycMeta = KYC_STATE_META[kycState];
+
   return (
     <>
+      {/* KYC pending action — shown until verified */}
+      {!kycMeta.isVerified && (
+        <Link
+          href="/kyc"
+          className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-warning-border/60 bg-warning-bg px-5 py-4 transition-colors hover:border-warning-border"
+        >
+          <span className="flex items-center gap-3">
+            <ShieldAlert className="h-5 w-5 shrink-0 text-foreground" strokeWidth={1.8} />
+            <span className="text-[13.5px] leading-6 text-foreground">
+              {kycMeta.message} برای خرید متری و برداشت وجه، احراز هویت لازم است.
+            </span>
+          </span>
+          <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold text-foreground">
+            تکمیل احراز هویت <ArrowLeft className="h-4 w-4" strokeWidth={1.8} />
+          </span>
+        </Link>
+      )}
+
       {/* KPI cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard icon={<Wallet className="h-5 w-5" strokeWidth={1.7} />} label="ارزش کل دارایی‌ها" value={toman(s.totalAssetValue)} sub="ارزش پرتفوی شما" />

@@ -32,3 +32,20 @@ class TestProfileApi(FrappeTestCase):
 		updated = frappe.get_doc("Investor Profile", investor.name)
 		self.assertEqual(updated.kyc_status, "Pending")  # unchanged
 		self.assertEqual(updated.mobile, "09120000001")  # allowed field changed
+
+	def test_normalize_kyc_state_mapping(self):
+		# Pending without a submitted verification reads as "not started".
+		self.assertEqual(profile.normalize_kyc_state("Pending", False), "not_started")
+		# Pending with a verification on file is "in review".
+		self.assertEqual(profile.normalize_kyc_state("Pending", True), "pending")
+		self.assertEqual(profile.normalize_kyc_state("Approved", True), "verified")
+		self.assertEqual(profile.normalize_kyc_state("Rejected", True), "rejected")
+		self.assertEqual(profile.normalize_kyc_state("Needs Update", True), "needs_update")
+		self.assertEqual(profile.normalize_kyc_state(None, False), "not_started")
+
+	def test_get_kyc_status_returns_state(self):
+		investor = make_investor("prof_d", "9600000004", kyc_status="Approved")
+		with as_user(investor.user):
+			res = profile.get_kyc_status()
+		self.assertTrue(res["ok"])
+		self.assertEqual(res["data"]["state"], "verified")

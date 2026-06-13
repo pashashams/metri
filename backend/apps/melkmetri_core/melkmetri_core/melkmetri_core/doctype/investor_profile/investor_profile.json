@@ -13,6 +13,7 @@
   "full_name",
   "mobile",
   "national_id",
+  "birth_date",
   "email",
   "status_section",
   "investor_type",
@@ -63,6 +64,11 @@
    "unique": 1
   },
   {
+   "fieldname": "birth_date",
+   "fieldtype": "Date",
+   "label": "تاریخ تولد"
+  },
+  {
    "fieldname": "email",
    "fieldtype": "Data",
    "label": "ایمیل",
@@ -88,7 +94,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "وضعیت احراز هویت",
-   "options": "Pending\nApproved\nRejected"
+   "options": "Pending\nApproved\nRejected\nNeeds Update"
   },
   {
    "default": "0",

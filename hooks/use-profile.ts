@@ -2,7 +2,7 @@
 
 import { frappeGet, frappePost } from "@/lib/api/browser-client";
 import { ENDPOINTS } from "@/lib/api/endpoints";
-import type { InvestorProfile } from "@/lib/api/types";
+import type { InvestorProfile, KycStatusResult } from "@/lib/api/types";
 
 import { useApiData } from "./use-api-data";
 
@@ -11,10 +11,7 @@ export function useProfile() {
 }
 
 export function useKycStatus() {
-  return useApiData<{ kycStatus: string; latestVerification: unknown }>(
-    () => frappeGet(ENDPOINTS.profile.kycStatus),
-    [],
-  );
+  return useApiData<KycStatusResult>(() => frappeGet<KycStatusResult>(ENDPOINTS.profile.kycStatus), []);
 }
 
 /** Only backend-permitted fields are accepted; others are ignored server-side. */
