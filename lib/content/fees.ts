@@ -10,6 +10,14 @@ export const FEES_INTRO = {
     "پیش از هر تصمیم، باید بدانید چه هزینه‌ای می‌پردازید. در ادامه، فهرست کامل کارمزدهای متری به‌همراه نمونهٔ محاسبه آمده است.",
 } as const;
 
+/**
+ * Honest framing of current state vs. policy schedule. The only fee applied to
+ * transactions today is the purchase fee, which is currently ۰. Everything
+ * else is the published schedule for the future, clearly marked «به‌زودی».
+ */
+export const FEES_MVP_NOTE =
+  "در حال حاضر تنها کارمزدی که هنگام خرید اعمال می‌شود «کارمزد خرید» است و این مبلغ صفر در نظر گرفته شده است. سایر موارد، ساختار کارمزدی برنامه‌ریزی‌شده برای آینده است که با برچسب «به‌زودی» مشخص شده و هنوز از شما دریافت نمی‌شود.";
+
 export interface FeeExample {
   key: string;
   title: string;

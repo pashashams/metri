@@ -3,7 +3,7 @@ import { Badge, Card } from "@/components/ui/primitives";
 import { BreadcrumbSchema } from "@/components/seo/schemas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { faNum, toman } from "@/lib/utils";
-import { FEES_INTRO, FEE_EXAMPLES } from "@/lib/content/fees";
+import { FEES_INTRO, FEES_MVP_NOTE, FEE_EXAMPLES } from "@/lib/content/fees";
 import { FEE_RULES, FEE_DISCLAIMER, type FeeStatus } from "@/lib/fees/fee-config";
 import { buildPurchaseBreakdown, saleFee, feeRateLabel } from "@/lib/fees/calculate-fees";
 
@@ -38,6 +38,12 @@ export default function FeesPage() {
         </h1>
         <p className="mt-3 text-[15px] leading-7 text-muted">{FEES_INTRO.description}</p>
       </header>
+
+      {/* Current-state note — keeps the schedule honest vs. what's charged today */}
+      <div className="mt-7 flex items-start gap-3 rounded-[var(--radius-md)] border border-gold-line bg-gold-soft p-5">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={1.9} />
+        <p className="text-[13.5px] leading-7 text-foreground">{FEES_MVP_NOTE}</p>
+      </div>
 
       {/* Fee schedule */}
       <section className="mt-10">

@@ -21,6 +21,9 @@ deploy/.env.production
 # local Claude settings
 .claude/settings.local.json
 
+# local visual smoke-test screenshots
+.smoke/
+
 # Next / build
 .next/
 out/
