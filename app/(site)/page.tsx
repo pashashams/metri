@@ -12,6 +12,7 @@ import {
 } from "@/components/home/sections";
 import { HomeSearch } from "@/components/home/HomeSearch";
 import { HomeProjectCard } from "@/components/home/HomeProjectCard";
+import { InvestmentCalculator } from "@/components/home/InvestmentCalculator";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { SectionHeader } from "@/components/ui/primitives";
 import { OrganizationSchema, WebSiteSchema } from "@/components/seo/schemas";
@@ -49,6 +50,24 @@ export default async function HomePage() {
       <WebSiteSchema />
       <Hero />
       <ValueStrip />
+
+      {/* Pre-login investment calculator */}
+      <section className="container-x pt-20 sm:pt-24">
+        <SectionHeader
+          title="چقدر می‌توانید سرمایه‌گذاری کنید؟"
+          description="مبلغ موردنظرتان را وارد کنید و ببینید چند متر در یک پروژه مالک می‌شوید."
+        />
+        <div className="mt-8">
+          <InvestmentCalculator
+            projects={featured.map((p) => ({
+              id: p.id,
+              title: p.title,
+              pricePerMeter: p.pricePerMeter,
+              minInvest: p.minInvest,
+            }))}
+          />
+        </div>
+      </section>
 
       {/* Project search */}
       <section className="container-x pt-20 sm:pt-24">

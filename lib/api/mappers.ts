@@ -49,6 +49,18 @@ export function mapProjectType(value: string | null | undefined): string {
   return PROJECT_TYPE_FA[value] ?? value;
 }
 
+/** Backend risk level ("Low"/"Medium"/"High") -> frontend token. */
+export function mapRiskLevel(value: string | null | undefined): "low" | "medium" | "high" {
+  switch ((value ?? "").toLowerCase()) {
+    case "low":
+      return "low";
+    case "high":
+      return "high";
+    default:
+      return "medium";
+  }
+}
+
 export function mapProjectStatus(value: string | null | undefined): ProjectStatus {
   if (!value) return "funding";
   return STATUS_FA[value] ?? "funding";
@@ -76,6 +88,7 @@ export function mapProjectCard(p: ApiProjectCard): Project {
     totalMeters: 0,
     description: "",
     badge: p.isFeatured ? "منتخب" : undefined,
+    riskLevel: mapRiskLevel(p.riskLevel),
   };
 }
 
@@ -104,6 +117,11 @@ export function mapProject(p: ApiProject): Project {
     totalMeters: p.investableAreaM2 || p.totalAreaM2 || 0,
     description: p.description || "",
     badge: p.isFeatured ? "منتخب" : undefined,
+    riskLevel: mapRiskLevel(p.riskLevel),
+    developerName: p.developerName || undefined,
+    fundingTargetAmount: p.fundingTargetAmount || undefined,
+    fundedAmount: p.fundedAmount || undefined,
+    startDate: p.startDate || undefined,
   };
 }
 

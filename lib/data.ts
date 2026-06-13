@@ -45,6 +45,13 @@ export interface Project {
   totalMeters: number;
   description: string;
   badge?: string;
+  // --- Optional dossier fields, populated from the backend where available.
+  // Optional so existing mock entries and the card mapper stay valid. ---
+  riskLevel?: "low" | "medium" | "high";
+  developerName?: string;
+  fundingTargetAmount?: number; // total project value (toman)
+  fundedAmount?: number; // amount funded so far (toman)
+  startDate?: string; // Persian/ISO date
 }
 
 export const projects: Project[] = [
