@@ -13,17 +13,20 @@ import {
   Building,
   Wallet,
   TrendingUp,
-  Check,
   ArrowLeft,
   MessageCircle,
+  Layers,
+  ShieldCheck,
+  Repeat,
+  Home,
+  User,
+  Plus,
 } from "lucide-react";
-import { faPercent } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/primitives";
 import { StatCard, StepCard } from "@/components/cards";
 import { PropertyImage } from "@/components/ui/PropertyImage";
-import { ProgressBar } from "@/components/ui/primitives";
-import { IMAGES, portfolioSeries } from "@/lib/data";
+import { IMAGES } from "@/lib/data";
 
 /* ----------------------- Trust / benefits strip ------------------------- */
 const VALUES = [
@@ -31,7 +34,7 @@ const VALUES = [
   { icon: <Eye className="h-5 w-5" strokeWidth={1.6} />, title: "شفافیت کامل", desc: "اطلاعات مالی و حقوقی هر پروژه به‌صورت کامل در دسترس است." },
   { icon: <BadgeCheck className="h-5 w-5" strokeWidth={1.6} />, title: "پروژه‌های بررسی‌شده", desc: "هر پروژه پیش از عرضه از نظر فنی و حقوقی ارزیابی می‌شود." },
   { icon: <LineIcon className="h-5 w-5" strokeWidth={1.6} />, title: "گزارش پیشرفت", desc: "به‌روزرسانی منظم از روند ساخت و عملکرد سرمایه‌گذاری." },
-  { icon: <LayoutDashboard className="h-5 w-5" strokeWidth={1.6} />, title: "پنل سرمایه‌گذار", desc: "دارایی‌ها، بازدهی و تراکنش‌ها در یک داشبورد اختصاصی." },
+  { icon: <LayoutDashboard className="h-5 w-5" strokeWidth={1.6} />, title: "پنل سرمایه‌گذار", desc: "دارایی‌ها، بازدهی و تراکنش‌ها در یک وب‌اپ اختصاصی." },
 ];
 
 export function ValueStrip() {
@@ -95,6 +98,178 @@ export function HowItWorks() {
   );
 }
 
+/* --------------------- Web app promo (+ phone mockup) ------------------- */
+const APP_FEATURES = [
+  { icon: <Building2 className="h-[18px] w-[18px]" strokeWidth={1.7} />, label: "خرید متری پروژه‌ها" },
+  { icon: <Wallet className="h-[18px] w-[18px]" strokeWidth={1.7} />, label: "کیف پول و تراکنش‌ها" },
+  { icon: <Layers className="h-[18px] w-[18px]" strokeWidth={1.7} />, label: "دارایی‌ها و مالکیت متری" },
+  { icon: <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={1.7} />, label: "احراز هویت و اسناد" },
+  { icon: <Repeat className="h-[18px] w-[18px]" strokeWidth={1.7} />, label: "درخواست فروش و خروج" },
+];
+
+/**
+ * Static, presentational preview of the /app mobile web app — mirrors the real
+ * viewport (app header, dark portfolio summary, quick actions, bottom nav).
+ * No real data, no screenshots, no Milli branding; Metri tokens only.
+ */
+function AppPhoneMock() {
+  return (
+    <div className="w-[270px] rounded-[40px] border border-border-strong bg-surface p-2.5 shadow-soft" aria-hidden>
+      <div className="overflow-hidden rounded-[32px] border border-border bg-surface-soft">
+        {/* app header */}
+        <div className="flex items-center justify-between border-b border-border bg-surface/90 px-4 py-3">
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-5 w-5 items-center justify-center rounded-[6px] bg-foreground text-[9px] font-bold text-primary-foreground">م</span>
+            <span className="text-[12px] font-extrabold text-foreground">متری</span>
+          </div>
+          <span className="flex items-center gap-1 rounded-full border border-border bg-surface px-2 py-1 text-[9.5px] font-bold text-foreground tnum">
+            <Wallet className="h-3 w-3 text-muted" strokeWidth={1.8} /> ۳٫۰ میلیارد
+          </span>
+        </div>
+
+        {/* content */}
+        <div className="space-y-3 p-3">
+          {/* portfolio summary */}
+          <div className="overflow-hidden rounded-[16px] bg-foreground text-primary-foreground">
+            <div className="h-[3px] w-full bg-gold/70" />
+            <div className="p-4">
+              <div className="text-[9.5px] text-white/55">ارزش کل دارایی‌ها</div>
+              <div className="mt-1 text-[19px] font-extrabold tnum">۲٬۷۴۸٬۰۰۰٬۰۰۰</div>
+              <div className="mt-3 grid grid-cols-3 gap-1.5">
+                {[
+                  { l: "کیف پول", v: "۳٫۰ م" },
+                  { l: "متر مالکیت", v: "۷۵" },
+                  { l: "پروژه", v: "۲" },
+                ].map((s) => (
+                  <div key={s.l} className="rounded-[10px] bg-white/[0.07] p-2">
+                    <div className="text-[8px] text-white/50">{s.l}</div>
+                    <div className="mt-0.5 text-[11px] font-bold tnum">{s.v}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* quick actions */}
+          <div className="grid grid-cols-4 gap-2">
+            {[
+              { icon: <Building2 className="h-4 w-4" strokeWidth={1.8} />, l: "خرید", lead: true },
+              { icon: <Plus className="h-4 w-4" strokeWidth={1.8} />, l: "شارژ", lead: false },
+              { icon: <Repeat className="h-4 w-4" strokeWidth={1.8} />, l: "فروش", lead: false },
+              { icon: <FileText className="h-4 w-4" strokeWidth={1.8} />, l: "اسناد", lead: false },
+            ].map((a) => (
+              <div key={a.l} className="flex flex-col items-center gap-1 rounded-[12px] border border-border bg-surface p-2">
+                <span
+                  className={
+                    a.lead
+                      ? "flex h-8 w-8 items-center justify-center rounded-full border border-gold-line bg-gold-soft text-gold"
+                      : "flex h-8 w-8 items-center justify-center rounded-full bg-surface-soft text-foreground"
+                  }
+                >
+                  {a.icon}
+                </span>
+                <span className="text-[8.5px] font-medium text-foreground">{a.l}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* recommended project */}
+          <div className="rounded-[14px] border border-border bg-surface p-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold text-foreground">پروژه پیشنهادی</span>
+              <span className="rounded-full border border-pistachio-line bg-pistachio-soft px-1.5 py-0.5 text-[8px] font-semibold text-foreground">ریسک پایین</span>
+            </div>
+            <div className="mt-2 flex items-center gap-2">
+              <span className="h-9 w-9 shrink-0 rounded-[10px] bg-surface-warm" />
+              <div className="flex-1">
+                <div className="h-1.5 w-20 rounded-full bg-border-strong" />
+                <div className="mt-1.5 h-1.5 w-12 rounded-full bg-border" />
+              </div>
+              <span className="text-[10px] font-extrabold text-success tnum">۳۱٪</span>
+            </div>
+          </div>
+        </div>
+
+        {/* bottom nav */}
+        <div className="grid grid-cols-5 border-t border-border bg-surface px-1 py-2">
+          {[
+            { icon: <Home className="h-[17px] w-[17px]" strokeWidth={2} />, active: true },
+            { icon: <Building2 className="h-[17px] w-[17px]" strokeWidth={1.7} />, active: false },
+            { icon: <Wallet className="h-[17px] w-[17px]" strokeWidth={1.7} />, active: false },
+            { icon: <Layers className="h-[17px] w-[17px]" strokeWidth={1.7} />, active: false },
+            { icon: <User className="h-[17px] w-[17px]" strokeWidth={1.7} />, active: false },
+          ].map((t, i) => (
+            <span key={i} className="flex justify-center">
+              <span
+                className={
+                  t.active
+                    ? "flex h-7 w-10 items-center justify-center rounded-full bg-pistachio-soft text-pistachio"
+                    : "flex h-7 w-10 items-center justify-center text-muted-foreground"
+                }
+              >
+                {t.icon}
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function WebAppPromo() {
+  return (
+    <section className="container-x pt-20 sm:pt-24">
+      <div className="overflow-hidden rounded-[var(--radius-xl)] border border-border bg-surface-warm">
+        <div className="grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          {/* copy */}
+          <div>
+            <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-gold">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+              وب‌اپلیکیشن متری
+            </span>
+            <h2 className="mt-4 text-2xl font-extrabold leading-[1.35] tracking-tight text-foreground sm:text-[30px]">
+              همه سرمایه‌گذاری‌های شما، داخل یک وب‌اپ ساده و امن
+            </h2>
+            <p className="mt-4 max-w-xl text-[15px] leading-8 text-muted">
+              در وب‌اپ متری می‌توانید پروژه‌ها را بررسی کنید، خرید متری انجام دهید، کیف پول خود را
+              مدیریت کنید، دارایی‌ها و اسناد را ببینید و وضعیت احراز هویت را پیگیری کنید؛ بدون نیاز
+              به نصب اپلیکیشن.
+            </p>
+
+            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+              {APP_FEATURES.map((f) => (
+                <li
+                  key={f.label}
+                  className="flex items-center gap-3 rounded-[var(--radius-md)] border border-border bg-surface px-3.5 py-3 shadow-card"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-line bg-gold-soft text-gold">
+                    {f.icon}
+                  </span>
+                  <span className="text-[13.5px] font-medium text-foreground">{f.label}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <ButtonLink href="/app" size="lg" className="rounded-[14px]">ورود به وب‌اپ متری</ButtonLink>
+              <ButtonLink href="/projects" variant="outline" size="lg" className="rounded-[14px]">مشاهده پروژه‌ها</ButtonLink>
+            </div>
+            <p className="mt-4 text-[12.5px] leading-6 text-muted">
+              وب‌اپ متری در مرورگر موبایل و دسکتاپ کار می‌کند؛ بدون نیاز به نصب.
+            </p>
+          </div>
+
+          {/* phone mockup */}
+          <div className="flex justify-center">
+            <AppPhoneMock />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ----------------------------- Platform metrics ------------------------- */
 // Static showcase figures. Structured for a later wire-up to real platform
 // data; intentionally not fetched here (no backend call).
@@ -113,119 +288,6 @@ export function Stats() {
         {STATS.map((s) => (
           <StatCard key={s.label} icon={s.icon} value={s.value} label={s.label} />
         ))}
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------- Dashboard preview --------------------------- */
-const CHECKS = [
-  "نمای کلی دارایی‌ها و بازدهی",
-  "مدیریت سرمایه‌گذاری‌ها و تراکنش‌ها",
-  "دسترسی به گزارش‌های پروژه‌ها",
-  "مدیریت کیف پول و برداشت سود",
-];
-
-export function DashboardPreview() {
-  // tiny sparkline from the real series
-  const vals = portfolioSeries.map((d) => d.value);
-  const min = Math.min(...vals);
-  const max = Math.max(...vals);
-  const pts = vals
-    .map((v, i) => `${(i / (vals.length - 1)) * 100},${36 - ((v - min) / (max - min)) * 32}`)
-    .join(" ");
-  const areaPts = `0,36 ${pts} 100,36`;
-
-  return (
-    <section className="container-x pt-20 sm:pt-24">
-      <div className="overflow-hidden rounded-[var(--radius-xl)] border border-border bg-surface-warm">
-        <div className="grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2 lg:gap-12">
-          {/* copy */}
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-[30px]">
-              همه چیز در پنل شخصی شما
-            </h2>
-            <p className="mt-3 max-w-md text-[15px] leading-7 text-muted">
-              با پنل کاربری اختصاصی، کنترل کامل سرمایه‌گذاری خود را در اختیار دارید.
-            </p>
-            <ul className="mt-6 space-y-3.5">
-              {CHECKS.map((c) => (
-                <li key={c} className="flex items-center gap-3 text-[14.5px] text-foreground">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold-line bg-gold-soft text-gold">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  </span>
-                  {c}
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/app" size="lg" className="mt-8 rounded-[14px]">
-              ورود به اپلیکیشن متری
-            </ButtonLink>
-          </div>
-
-          {/* mini dashboard mock (presentational only) */}
-          <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-4 shadow-soft">
-            {/* mock top bar */}
-            <div className="mb-3 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="h-7 w-7 rounded-[9px] bg-foreground" />
-                <div className="space-y-1">
-                  <span className="block h-2 w-20 rounded-full bg-border-strong" />
-                  <span className="block h-1.5 w-12 rounded-full bg-border" />
-                </div>
-              </div>
-              <span className="h-7 w-7 rounded-full border border-border bg-surface-soft" />
-            </div>
-
-            <div className="flex gap-3">
-              {/* mini sidebar */}
-              <div className="hidden w-14 shrink-0 flex-col gap-2 rounded-[14px] bg-surface-soft p-2 sm:flex">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <span key={i} className={`h-7 rounded-lg ${i === 0 ? "bg-foreground" : "bg-border"}`} />
-                ))}
-              </div>
-              {/* mini content */}
-              <div className="flex-1 space-y-3">
-                <div className="rounded-[14px] border border-border bg-surface p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="text-[11.5px] text-muted">ارزش کل دارایی‌ها</div>
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-success/10 px-1.5 py-0.5 text-[11px] font-semibold text-success tnum">
-                      <TrendingUp className="h-3 w-3" strokeWidth={2} /> ۲۳.۴٪
-                    </span>
-                  </div>
-                  <div className="mt-1.5 text-[20px] font-extrabold text-foreground tnum">۲,۶۵۰,۴۸۰,۰۰۰ <span className="text-[12px] font-medium text-muted">تومان</span></div>
-                  <svg viewBox="0 0 100 36" className="mt-3 h-14 w-full" preserveAspectRatio="none">
-                    <polygon points={areaPts} fill="rgb(var(--success) / 0.08)" stroke="none" />
-                    <polyline points={pts} fill="none" stroke="#1F7A4D" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { l: "بازده کل", v: "۲۳.۴٪" },
-                    { l: "درآمد ماهانه", v: "۸.۴ م.ت" },
-                    { l: "متر مالکیت", v: "۲۷۸.۶" },
-                  ].map((k) => (
-                    <div key={k.l} className="rounded-[12px] border border-border bg-surface p-2.5 text-center">
-                      <div className="text-[16px] font-extrabold text-foreground tnum">{k.v}</div>
-                      <div className="mt-1 text-[11px] text-muted">{k.l}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="space-y-2.5 rounded-[14px] border border-border bg-surface p-3.5">
-                  {[68, 54, 72].map((p, i) => (
-                    <div key={i} className="flex items-center gap-2.5">
-                      <span className="h-6 w-6 shrink-0 rounded-[8px] border border-gold-line bg-gold-soft" />
-                      <div className="flex-1">
-                        <ProgressBar value={p} />
-                      </div>
-                      <span className="text-[11px] font-semibold text-muted tnum">{faPercent(p)}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -250,7 +312,7 @@ export function FinalCta() {
               در پروژه‌های معتبر ملکی، امن و شفاف سرمایه‌گذاری کنید.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink href="/projects" size="lg" className="rounded-[14px]">شروع سرمایه‌گذاری</ButtonLink>
+              <ButtonLink href="/app" size="lg" className="rounded-[14px]">شروع سرمایه‌گذاری</ButtonLink>
               <ButtonLink href="/faq" variant="outline" size="lg" className="rounded-[14px]">اطلاعات بیشتر</ButtonLink>
             </div>
           </div>

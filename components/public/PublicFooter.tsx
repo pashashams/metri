@@ -8,7 +8,7 @@ const COLS = [
     links: [
       { label: "خانه", href: "/" },
       { label: "پروژه‌ها", href: "/projects" },
-      { label: "ورود به اپلیکیشن متری", href: "/app" },
+      { label: "ورود به وب‌اپ متری", href: "/app" },
       { label: "چگونه کار می‌کند", href: "/how-it-works" },
       { label: "مجله", href: "/magazine" },
     ],

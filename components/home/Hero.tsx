@@ -34,6 +34,9 @@ export function Hero() {
               مشاهده پروژه‌ها
             </ButtonLink>
           </div>
+          <p className="mt-4 text-[13px] leading-6 text-muted">
+            برای خرید متری، کیف پول و مشاهده دارایی‌ها وارد وب‌اپ متری شوید.
+          </p>
 
           <div className="mt-8 flex items-center gap-2.5 border-t border-border pt-6 text-[13.5px] text-muted">
             <ShieldCheck className="h-4 w-4 text-gold" strokeWidth={1.8} />

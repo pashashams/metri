@@ -4,7 +4,7 @@ import {
   ValueStrip,
   HowItWorks,
   Stats,
-  DashboardPreview,
+  WebAppPromo,
   FinalCta,
   FeaturedHeaderAction,
   FaqViewAllAction,
@@ -75,6 +75,7 @@ export default async function HomePage() {
       </section>
 
       <HowItWorks />
+      <WebAppPromo />
       <Stats />
 
       {/* Featured projects */}
@@ -90,8 +91,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      <DashboardPreview />
 
       {/* FAQ */}
       <section className="container-x pt-20 sm:pt-24">

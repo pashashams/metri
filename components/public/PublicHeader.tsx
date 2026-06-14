@@ -70,7 +70,7 @@ export function PublicHeader() {
               {/* Frontend /app = customer web app (NOT Frappe Desk). */}
               <ButtonLink href="/app" variant="primary" size="sm">
                 <LayoutGrid className="h-4 w-4" strokeWidth={1.8} />
-                ورود به اپلیکیشن متری
+                ورود به وب‌اپ متری
               </ButtonLink>
               <button
                 type="button"
@@ -85,7 +85,7 @@ export function PublicHeader() {
           ) : (
             <ButtonLink href="/app" variant="primary" size="sm" className="hidden sm:inline-flex">
               <LogIn className="h-4 w-4" strokeWidth={1.8} />
-              ورود / ثبت‌نام
+              ورود به وب‌اپ متری
             </ButtonLink>
           )}
           <button
@@ -124,7 +124,7 @@ export function PublicHeader() {
           <div className="mt-3 flex flex-col gap-2">
             {/* Always offer a clear way into the customer web app. */}
             <ButtonLink href="/app" variant="primary" size="md" className="w-full" onClick={() => setOpen(false)}>
-              <LayoutGrid className="h-4 w-4" strokeWidth={1.8} /> ورود به اپلیکیشن متری
+              <LayoutGrid className="h-4 w-4" strokeWidth={1.8} /> ورود به وب‌اپ متری
             </ButtonLink>
             {authed && (
               <button type="button" onClick={onLogout} className="btn-outline btn-md w-full">
