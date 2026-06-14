@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, LogIn, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, X, LogIn, LayoutGrid, LogOut } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ import { useAuth, logout } from "@/hooks/use-auth";
 const NAV = [
   { label: "خانه", href: "/" },
   { label: "پروژه‌ها", href: "/projects" },
-  { label: "سرمایه‌گذاری", href: "/app/home" },
+  { label: "سرمایه‌گذاری", href: "/app" },
   { label: "چگونه کار می‌کند", href: "/how-it-works" },
   { label: "مجله", href: "/magazine" },
   { label: "پرسش‌های متداول", href: "/faq" },
@@ -67,9 +67,10 @@ export function PublicHeader() {
         <div className="flex items-center gap-2">
           {authed ? (
             <div className="hidden items-center gap-2 sm:flex">
-              <ButtonLink href="/app/home" variant="outline" size="sm">
-                <LayoutDashboard className="h-4 w-4" strokeWidth={1.8} />
-                داشبورد
+              {/* Frontend /app = customer web app (NOT Frappe Desk). */}
+              <ButtonLink href="/app" variant="primary" size="sm">
+                <LayoutGrid className="h-4 w-4" strokeWidth={1.8} />
+                ورود به اپلیکیشن متری
               </ButtonLink>
               <button
                 type="button"
@@ -82,7 +83,7 @@ export function PublicHeader() {
               </button>
             </div>
           ) : (
-            <ButtonLink href="/auth/login" variant="outline" size="sm" className="hidden sm:inline-flex">
+            <ButtonLink href="/app" variant="primary" size="sm" className="hidden sm:inline-flex">
               <LogIn className="h-4 w-4" strokeWidth={1.8} />
               ورود / ثبت‌نام
             </ButtonLink>
@@ -120,20 +121,17 @@ export function PublicHeader() {
               {item.label}
             </Link>
           ))}
-          {authed ? (
-            <div className="mt-3 flex flex-col gap-2">
-              <ButtonLink href="/app/home" variant="primary" size="md" className="w-full" onClick={() => setOpen(false)}>
-                <LayoutDashboard className="h-4 w-4" strokeWidth={1.8} /> داشبورد
-              </ButtonLink>
+          <div className="mt-3 flex flex-col gap-2">
+            {/* Always offer a clear way into the customer web app. */}
+            <ButtonLink href="/app" variant="primary" size="md" className="w-full" onClick={() => setOpen(false)}>
+              <LayoutGrid className="h-4 w-4" strokeWidth={1.8} /> ورود به اپلیکیشن متری
+            </ButtonLink>
+            {authed && (
               <button type="button" onClick={onLogout} className="btn-outline btn-md w-full">
                 <LogOut className="h-4 w-4" strokeWidth={1.8} /> خروج از حساب
               </button>
-            </div>
-          ) : (
-            <ButtonLink href="/auth/login" variant="primary" size="md" className="mt-3 w-full" onClick={() => setOpen(false)}>
-              ورود / ثبت‌نام
-            </ButtonLink>
-          )}
+            )}
+          </div>
         </nav>
       </div>
     </header>

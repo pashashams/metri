@@ -158,8 +158,8 @@ export function DashboardPreview() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/app/home" size="lg" className="mt-8 rounded-[14px]">
-              ورود به پنل
+            <ButtonLink href="/app" size="lg" className="mt-8 rounded-[14px]">
+              ورود به اپلیکیشن متری
             </ButtonLink>
           </div>
 

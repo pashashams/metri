@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils";
 import { PRIMARY_NAV, isNavActive } from "./nav";
 
 /**
- * Mobile bottom tab bar — the primary navigation on phones. Fixed to the
- * bottom with safe-area padding; hidden on desktop (sidebar takes over).
+ * Bottom tab bar — the app's primary navigation at EVERY viewport size. It is a
+ * child of the phone frame (AppViewport) and stuck to the bottom of it, so on
+ * desktop it stays inside the ~440px frame instead of stretching across the page.
  */
 export function AppBottomNav() {
   const pathname = usePathname();
@@ -16,10 +17,10 @@ export function AppBottomNav() {
   return (
     <nav
       aria-label="ناوبری اصلی"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur-md lg:hidden"
+      className="sticky bottom-0 z-40 border-t border-border bg-surface/95 backdrop-blur-md"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <ul className="mx-auto grid max-w-md grid-cols-5">
+      <ul className="grid grid-cols-5">
         {PRIMARY_NAV.map((item) => {
           const active = isNavActive(item, pathname);
           const Icon = item.icon;

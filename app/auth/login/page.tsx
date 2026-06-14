@@ -1,13 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Smartphone, Lock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
-export default function LoginPage() {
+/** Only allow same-origin internal paths as the post-login destination. */
+function safeNext(raw: string | null): string {
+  if (raw && raw.startsWith("/") && !raw.startsWith("//")) return raw;
+  return "/app/home";
+}
+
+function LoginForm() {
   const router = useRouter();
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
   const [usr, setUsr] = useState("");
   const [pwd, setPwd] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,7 +39,7 @@ export default function LoginPage() {
       });
       const env = await res.json();
       if (env?.ok) {
-        router.push("/app/home");
+        router.push(next);
         router.refresh();
       } else {
         setError(env?.error?.message ?? "ورود ناموفق بود.");
@@ -47,7 +55,7 @@ export default function LoginPage() {
     <div>
       <h1 className="text-2xl font-extrabold tracking-tight text-foreground">ورود به حساب کاربری</h1>
       <p className="mt-2 text-[14px] text-muted">
-        برای دسترسی به پنل سرمایه‌گذاری خود وارد شوید.
+        برای دسترسی به اپلیکیشن متری وارد شوید.
       </p>
 
       <form className="mt-8 space-y-4" onSubmit={onSubmit}>
@@ -122,5 +130,14 @@ export default function LoginPage() {
         <Link href="/auth/register" className="font-semibold text-foreground hover:underline">ثبت‌نام کنید</Link>
       </p>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  // LoginForm reads ?next= via useSearchParams → must sit under Suspense.
+  return (
+    <Suspense fallback={<div className="min-h-[320px]" />}>
+      <LoginForm />
+    </Suspense>
   );
 }

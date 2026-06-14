@@ -27,11 +27,11 @@ export function Hero() {
             سرمایه‌گذاری خود را در پنل شخصی دنبال کنید.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ButtonLink href="/projects" size="lg" className="rounded-[14px]">
+            <ButtonLink href="/app" size="lg" className="rounded-[14px]">
               شروع سرمایه‌گذاری
             </ButtonLink>
-            <ButtonLink href="/#how" variant="outline" size="lg" className="rounded-[14px]">
-              چگونه کار می‌کند؟
+            <ButtonLink href="/projects" variant="outline" size="lg" className="rounded-[14px]">
+              مشاهده پروژه‌ها
             </ButtonLink>
           </div>
 
