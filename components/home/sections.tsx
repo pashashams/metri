@@ -158,7 +158,7 @@ export function DashboardPreview() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/dashboard" size="lg" className="mt-8 rounded-[14px]">
+            <ButtonLink href="/app/dashboard" size="lg" className="mt-8 rounded-[14px]">
               ورود به پنل
             </ButtonLink>
           </div>

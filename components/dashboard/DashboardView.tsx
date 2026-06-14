@@ -56,7 +56,7 @@ export function DashboardView() {
       {/* KYC pending action — shown until verified */}
       {!kycMeta.isVerified && (
         <Link
-          href="/kyc"
+          href="/app/kyc"
           className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-warning-border/60 bg-warning-bg px-5 py-4 transition-colors hover:border-warning-border"
         >
           <span className="flex items-center gap-3">
@@ -102,7 +102,7 @@ export function DashboardView() {
       <section>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-[18px] font-extrabold text-foreground">سرمایه‌گذاری‌های فعال</h2>
-          <ViewAllLink href="/investments">مشاهده همه</ViewAllLink>
+          <ViewAllLink href="/app/portfolio">مشاهده همه</ViewAllLink>
         </div>
         {holdings.length ? (
           <HoldingsTable rows={holdings} />
@@ -124,12 +124,12 @@ export function DashboardView() {
           </div>
           <div className="mt-5 flex flex-col gap-2">
             <ButtonLink href="/projects" size="sm" className="w-full">مشاهده پروژه‌ها</ButtonLink>
-            <ButtonLink href="/secondary-market" variant="outline" size="sm" className="w-full">بازار ثانویه</ButtonLink>
+            <ButtonLink href="/app/sell-requests" variant="outline" size="sm" className="w-full">بازار ثانویه</ButtonLink>
           </div>
         </div>
 
         {/* Recent activity */}
-        <Panel title="آخرین فعالیت‌ها" action={<ViewAllLink href="/wallet">مشاهده</ViewAllLink>} bodyClassName="py-1">
+        <Panel title="آخرین فعالیت‌ها" action={<ViewAllLink href="/app/wallet">مشاهده</ViewAllLink>} bodyClassName="py-1">
           {activities.length ? (
             <div className="divide-y divide-border">
               {activities.map((a, i) => (
@@ -144,10 +144,10 @@ export function DashboardView() {
         {/* Quick links */}
         <Panel title="دسترسی سریع" bodyClassName="space-y-2.5">
           {[
-            { href: "/wallet", label: "کیف پول و تراکنش‌ها", icon: <Wallet className="h-4 w-4" strokeWidth={1.7} /> },
-            { href: "/documents", label: "اسناد و مدارک", icon: <FileText className="h-4 w-4" strokeWidth={1.7} /> },
-            { href: "/reports", label: "گزارش‌ها", icon: <BarChart3 className="h-4 w-4" strokeWidth={1.7} /> },
-            { href: "/profile", label: "پروفایل و احراز هویت", icon: <Banknote className="h-4 w-4" strokeWidth={1.7} /> },
+            { href: "/app/wallet", label: "کیف پول و تراکنش‌ها", icon: <Wallet className="h-4 w-4" strokeWidth={1.7} /> },
+            { href: "/app/documents", label: "اسناد و مدارک", icon: <FileText className="h-4 w-4" strokeWidth={1.7} /> },
+            { href: "/app/reports", label: "گزارش‌ها", icon: <BarChart3 className="h-4 w-4" strokeWidth={1.7} /> },
+            { href: "/app/profile", label: "پروفایل و احراز هویت", icon: <Banknote className="h-4 w-4" strokeWidth={1.7} /> },
           ].map((l) => (
             <ButtonLink key={l.href} href={l.href} variant="outline" size="sm" className={cn("w-full justify-between")}>
               <span className="flex items-center gap-2">{l.icon} {l.label}</span>

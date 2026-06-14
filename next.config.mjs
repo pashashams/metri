@@ -49,6 +49,21 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Compatibility redirects: the customer web app moved under the /app/*
+  // namespace. Old dashboard URLs redirect to their new canonical paths.
+  async redirects() {
+    return [
+      { source: "/dashboard", destination: "/app/dashboard", permanent: false },
+      { source: "/wallet", destination: "/app/wallet", permanent: false },
+      { source: "/investments", destination: "/app/portfolio", permanent: false },
+      { source: "/kyc", destination: "/app/kyc", permanent: false },
+      { source: "/documents", destination: "/app/documents", permanent: false },
+      { source: "/reports", destination: "/app/reports", permanent: false },
+      { source: "/settings", destination: "/app/settings", permanent: false },
+      { source: "/profile", destination: "/app/profile", permanent: false },
+      { source: "/secondary-market", destination: "/app/sell-requests", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

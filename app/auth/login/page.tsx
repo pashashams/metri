@@ -31,7 +31,7 @@ export default function LoginPage() {
       });
       const env = await res.json();
       if (env?.ok) {
-        router.push("/dashboard");
+        router.push("/app/dashboard");
         router.refresh();
       } else {
         setError(env?.error?.message ?? "ورود ناموفق بود.");

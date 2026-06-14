@@ -8,7 +8,7 @@ const COLS = [
     links: [
       { label: "خانه", href: "/" },
       { label: "پروژه‌ها", href: "/projects" },
-      { label: "سرمایه‌گذاری", href: "/dashboard" },
+      { label: "سرمایه‌گذاری", href: "/app/dashboard" },
       { label: "چگونه کار می‌کند", href: "/how-it-works" },
       { label: "مجله", href: "/magazine" },
     ],

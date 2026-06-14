@@ -113,7 +113,7 @@ export function ProfileView() {
         </div>
         <div className="flex flex-col items-center gap-2 sm:items-end">
           <Badge tone={kycMeta.tone}>وضعیت احراز هویت: {kycMeta.label}</Badge>
-          <Link href="/kyc" className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-foreground hover:text-gold">
+          <Link href="/app/kyc" className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-foreground hover:text-gold">
             جزئیات احراز هویت <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.8} />
           </Link>
         </div>

@@ -7,8 +7,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Authenticated / private areas should not be indexed.
+        // Authenticated / private areas should not be indexed. The customer
+        // web app lives under /app/*; legacy paths still redirect there.
         disallow: [
+          "/app/",
           "/dashboard",
           "/wallet",
           "/investments",
@@ -17,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
           "/secondary-market",
           "/profile",
           "/settings",
+          "/kyc",
           "/auth/",
           "/api/",
         ],

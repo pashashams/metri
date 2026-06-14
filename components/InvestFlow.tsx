@@ -132,8 +132,8 @@ export function InvestFlow({ project, projectName }: { project: Project; project
               )}
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/dashboard" size="md">مشاهده داشبورد</ButtonLink>
-              <ButtonLink href="/investments" variant="outline" size="md">دارایی‌های من</ButtonLink>
+              <ButtonLink href="/app/dashboard" size="md">مشاهده داشبورد</ButtonLink>
+              <ButtonLink href="/app/portfolio" variant="outline" size="md">دارایی‌های من</ButtonLink>
               <button type="button" onClick={() => window.print()} className="btn-ghost btn-md">
                 <Printer className="h-4 w-4" strokeWidth={1.8} /> چاپ رسید
               </button>
@@ -276,7 +276,7 @@ export function InvestFlow({ project, projectName }: { project: Project; project
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-foreground" strokeWidth={1.8} />
                   <span>
                     برای سرمایه‌گذاری، احراز هویت شما باید تأیید شده باشد.{" "}
-                    <Link href="/profile" className="font-semibold text-foreground hover:underline">تکمیل احراز هویت</Link>
+                    <Link href="/app/kyc" className="font-semibold text-foreground hover:underline">تکمیل احراز هویت</Link>
                   </span>
                 </div>
               )}

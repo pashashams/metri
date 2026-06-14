@@ -13,6 +13,7 @@ import {
   Repeat,
   Settings,
   ShieldCheck,
+  ClipboardList,
   LifeBuoy,
   Gift,
   Search,
@@ -29,15 +30,16 @@ import { useAuth, logout } from "@/hooks/use-auth";
 import { useWalletSummary } from "@/hooks/use-wallet";
 
 const MENU = [
-  { label: "داشبورد", href: "/dashboard", icon: LayoutDashboard },
+  { label: "داشبورد", href: "/app/dashboard", icon: LayoutDashboard },
   { label: "پروژه‌ها", href: "/projects", icon: Building2 },
-  { label: "سرمایه‌گذاری‌ها", href: "/investments", icon: PieChart },
-  { label: "کیف پول", href: "/wallet", icon: Wallet },
-  { label: "گزارش‌ها", href: "/reports", icon: FileText },
-  { label: "اسناد", href: "/documents", icon: FileCheck2 },
-  { label: "بازار ثانویه", href: "/secondary-market", icon: Repeat },
-  { label: "احراز هویت", href: "/kyc", icon: ShieldCheck },
-  { label: "تنظیمات", href: "/settings", icon: Settings },
+  { label: "دارایی‌ها", href: "/app/portfolio", icon: PieChart },
+  { label: "سفارش‌ها", href: "/app/orders", icon: ClipboardList },
+  { label: "کیف پول", href: "/app/wallet", icon: Wallet },
+  { label: "گزارش‌ها", href: "/app/reports", icon: FileText },
+  { label: "اسناد", href: "/app/documents", icon: FileCheck2 },
+  { label: "درخواست‌های فروش", href: "/app/sell-requests", icon: Repeat },
+  { label: "احراز هویت", href: "/app/kyc", icon: ShieldCheck },
+  { label: "تنظیمات", href: "/app/settings", icon: Settings },
 ];
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
@@ -50,7 +52,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <nav className="flex-1 space-y-1 px-4">
         {MENU.map((item) => {
-          const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
+          const active = pathname === item.href || (item.href !== "/app/dashboard" && pathname.startsWith(item.href));
           const Icon = item.icon;
           return (
             <Link
@@ -132,11 +134,11 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
         </div>
 
         <div className="mr-auto flex items-center gap-2 sm:gap-3">
-          <Link href="/reports" className="relative flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground hover:bg-surface-soft" aria-label="اعلان‌ها">
+          <Link href="/app/reports" className="relative flex h-10 w-10 items-center justify-center rounded-full border border-border text-foreground hover:bg-surface-soft" aria-label="اعلان‌ها">
             <Bell className="h-[18px] w-[18px]" strokeWidth={1.7} />
           </Link>
 
-          <Link href="/wallet" className="hidden items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 hover:bg-surface-soft sm:flex">
+          <Link href="/app/wallet" className="hidden items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 hover:bg-surface-soft sm:flex">
             <Wallet className="h-4 w-4 text-muted" strokeWidth={1.7} />
             <div className="leading-tight">
               <div className="text-[10px] text-muted">کیف پول</div>
@@ -162,10 +164,10 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} aria-hidden="true" />
                 <div className="absolute left-0 top-[calc(100%+8px)] z-50 w-48 overflow-hidden rounded-[var(--radius-md)] border border-border bg-surface py-1.5 shadow-card">
-                  <Link href="/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 text-[13.5px] text-foreground hover:bg-surface-soft">
+                  <Link href="/app/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 text-[13.5px] text-foreground hover:bg-surface-soft">
                     <User className="h-4 w-4 text-muted" strokeWidth={1.7} /> پروفایل کاربری
                   </Link>
-                  <Link href="/settings" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 text-[13.5px] text-foreground hover:bg-surface-soft">
+                  <Link href="/app/settings" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 px-4 py-2.5 text-[13.5px] text-foreground hover:bg-surface-soft">
                     <Settings className="h-4 w-4 text-muted" strokeWidth={1.7} /> تنظیمات
                   </Link>
                   <button onClick={onLogout} className="flex w-full items-center gap-2.5 border-t border-border px-4 py-2.5 text-right text-[13.5px] text-danger hover:bg-surface-soft">

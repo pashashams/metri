@@ -12,7 +12,7 @@ import { useAuth, logout } from "@/hooks/use-auth";
 const NAV = [
   { label: "خانه", href: "/" },
   { label: "پروژه‌ها", href: "/projects" },
-  { label: "سرمایه‌گذاری", href: "/dashboard" },
+  { label: "سرمایه‌گذاری", href: "/app/dashboard" },
   { label: "چگونه کار می‌کند", href: "/how-it-works" },
   { label: "مجله", href: "/magazine" },
   { label: "پرسش‌های متداول", href: "/faq" },
@@ -67,7 +67,7 @@ export function PublicHeader() {
         <div className="flex items-center gap-2">
           {authed ? (
             <div className="hidden items-center gap-2 sm:flex">
-              <ButtonLink href="/dashboard" variant="outline" size="sm">
+              <ButtonLink href="/app/dashboard" variant="outline" size="sm">
                 <LayoutDashboard className="h-4 w-4" strokeWidth={1.8} />
                 داشبورد
               </ButtonLink>
@@ -122,7 +122,7 @@ export function PublicHeader() {
           ))}
           {authed ? (
             <div className="mt-3 flex flex-col gap-2">
-              <ButtonLink href="/dashboard" variant="primary" size="md" className="w-full" onClick={() => setOpen(false)}>
+              <ButtonLink href="/app/dashboard" variant="primary" size="md" className="w-full" onClick={() => setOpen(false)}>
                 <LayoutDashboard className="h-4 w-4" strokeWidth={1.8} /> داشبورد
               </ButtonLink>
               <button type="button" onClick={onLogout} className="btn-outline btn-md w-full">

@@ -77,8 +77,8 @@ export function SettingsView() {
             );
           })()}
         />
-        <Row title="مشاهدهٔ احراز هویت" desc="وضعیت و اطلاعات لازم برای تأیید" control={<ButtonLink href="/kyc" variant="outline" size="sm">احراز هویت</ButtonLink>} />
-        <Row title="ویرایش اطلاعات" desc="نام، ایمیل، موبایل و حساب بانکی" control={<ButtonLink href="/profile" variant="outline" size="sm">ویرایش پروفایل</ButtonLink>} />
+        <Row title="مشاهدهٔ احراز هویت" desc="وضعیت و اطلاعات لازم برای تأیید" control={<ButtonLink href="/app/kyc" variant="outline" size="sm">احراز هویت</ButtonLink>} />
+        <Row title="ویرایش اطلاعات" desc="نام، ایمیل، موبایل و حساب بانکی" control={<ButtonLink href="/app/profile" variant="outline" size="sm">ویرایش پروفایل</ButtonLink>} />
       </Panel>
 
       {/* Real preference: risk acceptance */}

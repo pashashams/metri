@@ -53,7 +53,7 @@ export function KycView() {
           )}
         </div>
         {!meta.isVerified && (
-          <ButtonLink href="/profile" size="md">
+          <ButtonLink href="/app/profile" size="md">
             تکمیل اطلاعات
           </ButtonLink>
         )}
@@ -100,7 +100,7 @@ function NotStartedCard() {
       </span>
       <h2 className="mt-4 text-[17px] font-extrabold text-foreground">{meta.label}</h2>
       <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-7 text-muted">{meta.message}</p>
-      <ButtonLink href="/profile" size="md" className="mt-6">
+      <ButtonLink href="/app/profile" size="md" className="mt-6">
         تکمیل اطلاعات هویتی
       </ButtonLink>
     </div>
