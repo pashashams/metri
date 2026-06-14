@@ -1,16 +1,6 @@
-import { DashPageHeader } from "@/components/dashboard/widgets";
-import { DashboardView } from "@/components/dashboard/DashboardView";
+import { redirect } from "next/navigation";
 
-export const metadata = { title: "داشبورد | متری" };
-
-export default function DashboardPage() {
-  return (
-    <div className="mx-auto max-w-[1240px] space-y-6">
-      <DashPageHeader
-        title="داشبورد سرمایه‌گذاری شما"
-        subtitle="نمای کلی از دارایی‌ها و عملکرد سرمایه‌گذاری‌های شما."
-      />
-      <DashboardView />
-    </div>
-  );
+// Compatibility alias — the dashboard is now the investor home.
+export default function DashboardRedirect() {
+  redirect("/app/home");
 }

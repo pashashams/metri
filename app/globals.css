@@ -29,6 +29,12 @@
   --gold-soft: 244 238 226;  /* warm gold-tinted surface */
   --gold-line: 224 210 184;  /* hairline gold rule */
 
+  /* Muted pistachio — restrained secondary accent for the customer app, used
+     sparingly for positive / verified / owned cues. Gold stays the primary accent. */
+  --pistachio: 122 145 102;      /* #7A9166 */
+  --pistachio-soft: 231 240 223; /* #E7F0DF */
+  --pistachio-line: 184 201 168; /* #B8C9A8 */
+
   /* Soft warning (risk / disclosure callouts). */
   --warning-bg: 255 247 230;     /* #FFF7E6 */
   --warning-border: 231 199 109; /* #E7C76D */

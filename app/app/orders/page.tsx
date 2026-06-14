@@ -1,6 +1,6 @@
 import { ClipboardList } from "lucide-react";
-import { DashPageHeader } from "@/components/dashboard/widgets";
-import { EmptyState } from "@/components/ui/primitives";
+import { AppPageHeader } from "@/components/app/AppPageHeader";
+import { AppEmptyState } from "@/components/app/AppEmptyState";
 import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata = { title: "سفارش‌ها | متری" };
@@ -13,15 +13,15 @@ export const metadata = { title: "سفارش‌ها | متری" };
  */
 export default function OrdersPage() {
   return (
-    <div className="mx-auto max-w-[920px] space-y-6">
-      <DashPageHeader title="سفارش‌ها" subtitle="تاریخچهٔ سفارش‌های سرمایه‌گذاری شما." />
-      <EmptyState
+    <div>
+      <AppPageHeader title="سفارش‌ها" subtitle="تاریخچهٔ سفارش‌های سرمایه‌گذاری شما." />
+      <AppEmptyState
         icon={<ClipboardList className="h-6 w-6" strokeWidth={1.7} />}
         title="سفارشی برای نمایش نیست"
-        description="پس از ثبت سفارش خرید متری، سوابق آن اینجا نمایش داده می‌شود. دارایی‌های نهایی‌شدهٔ شما در بخش «دارایی‌ها» قابل مشاهده است."
+        description="پس از ثبت سفارش خرید متری، سوابق آن اینجا نمایش داده می‌شود. دارایی‌های نهایی‌شدهٔ شما در «دارایی‌ها» قابل مشاهده است."
         action={
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <ButtonLink href="/projects" size="sm">مشاهدهٔ پروژه‌ها</ButtonLink>
+            <ButtonLink href="/app/projects" size="sm">مشاهدهٔ پروژه‌ها</ButtonLink>
             <ButtonLink href="/app/portfolio" variant="outline" size="sm">دارایی‌های من</ButtonLink>
           </div>
         }

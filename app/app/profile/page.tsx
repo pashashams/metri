@@ -1,13 +1,17 @@
-import { DashPageHeader } from "@/components/dashboard/widgets";
+import { AppPageHeader } from "@/components/app/AppPageHeader";
 import { ProfileView } from "@/components/dashboard/ProfileView";
+import { AppProfileExtras } from "@/components/app/AppProfileExtras";
 
 export const metadata = { title: "پروفایل | متری" };
 
 export default function ProfilePage() {
   return (
-    <div className="mx-auto max-w-[1000px] space-y-6">
-      <DashPageHeader title="پروفایل کاربری" subtitle="اطلاعات شخصی، احراز هویت و حساب بانکی خود را مدیریت کنید." />
-      <ProfileView />
+    <div>
+      <AppPageHeader title="پروفایل" subtitle="اطلاعات شخصی، حساب بانکی و تنظیمات حساب شما." />
+      <div className="space-y-5">
+        <ProfileView />
+        <AppProfileExtras />
+      </div>
     </div>
   );
 }

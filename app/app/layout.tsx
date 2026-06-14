@@ -1,4 +1,4 @@
-import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { AppShell } from "@/components/app/AppShell";
 
 // Canonical customer-facing web app namespace (/app/*). Private — never index.
 // Child pages set their own title; this `robots` directive is inherited.
@@ -7,5 +7,5 @@ export const metadata = {
 };
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  return <DashboardShell>{children}</DashboardShell>;
+  return <AppShell>{children}</AppShell>;
 }

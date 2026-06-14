@@ -1,13 +1,13 @@
-import { DashPageHeader } from "@/components/dashboard/widgets";
-import { InvestmentsView } from "@/components/dashboard/InvestmentsView";
+import { AppPageHeader } from "@/components/app/AppPageHeader";
+import { AppPortfolioView } from "@/components/app/AppPortfolioView";
 
 export const metadata = { title: "دارایی‌ها | متری" };
 
 export default function PortfolioPage() {
   return (
-    <div className="mx-auto max-w-[1240px] space-y-6">
-      <DashPageHeader title="دارایی‌های من" subtitle="نمای کامل دارایی‌ها، متر تحت مالکیت و بازده سرمایه‌گذاری‌های شما." />
-      <InvestmentsView />
+    <div>
+      <AppPageHeader title="دارایی‌های من" subtitle="متر تحت مالکیت، ارزش و وضعیت سرمایه‌گذاری‌های شما." />
+      <AppPortfolioView />
     </div>
   );
 }

@@ -53,13 +53,16 @@ const nextConfig = {
   // namespace. Old dashboard URLs redirect to their new canonical paths.
   async redirects() {
     return [
-      { source: "/dashboard", destination: "/app/dashboard", permanent: false },
+      // Legacy dashboard URLs → canonical /app/* screens. Reports & settings
+      // were consolidated (reports → documents, settings → profile), so the
+      // public aliases point straight at the final destinations.
+      { source: "/dashboard", destination: "/app/home", permanent: false },
       { source: "/wallet", destination: "/app/wallet", permanent: false },
       { source: "/investments", destination: "/app/portfolio", permanent: false },
       { source: "/kyc", destination: "/app/kyc", permanent: false },
       { source: "/documents", destination: "/app/documents", permanent: false },
-      { source: "/reports", destination: "/app/reports", permanent: false },
-      { source: "/settings", destination: "/app/settings", permanent: false },
+      { source: "/reports", destination: "/app/documents", permanent: false },
+      { source: "/settings", destination: "/app/profile", permanent: false },
       { source: "/profile", destination: "/app/profile", permanent: false },
       { source: "/secondary-market", destination: "/app/sell-requests", permanent: false },
     ];

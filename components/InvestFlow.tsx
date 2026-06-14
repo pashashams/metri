@@ -27,7 +27,16 @@ interface SuccessResult {
  * the real order→payment→ownership flow runs. Without it (mock fallback during
  * the seedless dev phase) the flow stays a preview.
  */
-export function InvestFlow({ project, projectName }: { project: Project; projectName?: string }) {
+export function InvestFlow({
+  project,
+  projectName,
+  backHref,
+}: {
+  project: Project;
+  projectName?: string;
+  /** Where the "back to project" link points (defaults to the public project page). */
+  backHref?: string;
+}) {
   const [step, setStep] = useState(0);
   const [meters, setMeters] = useState(3);
   const [agreed, setAgreed] = useState(false);
@@ -132,7 +141,7 @@ export function InvestFlow({ project, projectName }: { project: Project; project
               )}
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/app/dashboard" size="md">مشاهده داشبورد</ButtonLink>
+              <ButtonLink href="/app/home" size="md">صفحهٔ اصلی</ButtonLink>
               <ButtonLink href="/app/portfolio" variant="outline" size="md">دارایی‌های من</ButtonLink>
               <button type="button" onClick={() => window.print()} className="btn-ghost btn-md">
                 <Printer className="h-4 w-4" strokeWidth={1.8} /> چاپ رسید
@@ -322,7 +331,7 @@ export function InvestFlow({ project, projectName }: { project: Project; project
                 <ArrowRight className="h-4 w-4" strokeWidth={1.8} /> مرحله قبل
               </Button>
             ) : (
-              <Link href={`/projects/${project.id}`} className="btn-outline btn-md">
+              <Link href={backHref ?? `/projects/${project.id}`} className="btn-outline btn-md">
                 <ArrowRight className="h-4 w-4" strokeWidth={1.8} /> بازگشت به پروژه
               </Link>
             )}

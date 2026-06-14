@@ -1,13 +1,13 @@
-import { DashPageHeader } from "@/components/dashboard/widgets";
-import { WalletView } from "@/components/dashboard/WalletView";
+import { AppPageHeader } from "@/components/app/AppPageHeader";
+import { AppWalletView } from "@/components/app/AppWalletView";
 
 export const metadata = { title: "کیف پول | متری" };
 
 export default function WalletPage() {
   return (
-    <div className="mx-auto max-w-[1240px] space-y-6">
-      <DashPageHeader title="کیف پول" subtitle="موجودی، شارژ و تاریخچه تراکنش‌های خود را مدیریت کنید." />
-      <WalletView />
+    <div>
+      <AppPageHeader title="کیف پول" subtitle="موجودی، شارژ، برداشت و تراکنش‌های شما." />
+      <AppWalletView />
     </div>
   );
 }

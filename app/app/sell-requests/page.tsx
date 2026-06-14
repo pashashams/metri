@@ -1,16 +1,16 @@
-import { DashPageHeader } from "@/components/dashboard/widgets";
-import { Badge } from "@/components/ui/primitives";
+import { AppPageHeader } from "@/components/app/AppPageHeader";
+import { AppStatusBadge } from "@/components/app/AppStatusBadge";
 import { SecondaryMarketView } from "@/components/dashboard/SecondaryMarketView";
 
 export const metadata = { title: "درخواست‌های فروش | متری" };
 
 export default function SellRequestsPage() {
   return (
-    <div className="mx-auto max-w-[1240px] space-y-6">
-      <DashPageHeader
-        title="درخواست‌های فروش و بازار ثانویه"
-        subtitle="سهم متری خود را در بازاری شفاف و تحت نظارت بفروشید یا متر بیشتری از پروژه‌های فعال خریداری کنید."
-        action={<Badge tone="success">بازار باز</Badge>}
+    <div>
+      <AppPageHeader
+        title="درخواست فروش"
+        subtitle="سهم متری خود را در بازار ثانویه عرضه کنید یا متر بیشتری بخرید."
+        action={<AppStatusBadge tone="success">بازار باز</AppStatusBadge>}
       />
       <SecondaryMarketView />
     </div>

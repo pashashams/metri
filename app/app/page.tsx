@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// /app → the dashboard is the app's home.
-export default function AppHome() {
-  redirect("/app/dashboard");
+// /app → the investor home is the app's landing screen.
+export default function AppIndex() {
+  redirect("/app/home");
 }
