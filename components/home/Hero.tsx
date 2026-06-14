@@ -13,8 +13,8 @@ export function Hero() {
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
         {/* Right: copy */}
         <div className="animate-fade-up order-1">
-          <span className="inline-flex items-center gap-2 rounded-full border border-gold-line bg-gold-soft px-3.5 py-1.5 text-[13px] font-medium text-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+          <span className="hero-trust-badge inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium">
+            <span className="hero-trust-badge-dot h-1.5 w-1.5 rounded-full" />
             سرمایه‌گذاری متری، مالکیت واقعی و رسمی
           </span>
           <h1 className="mt-6 text-[32px] font-extrabold leading-[1.32] tracking-tight text-foreground sm:text-[42px] lg:text-[48px]">

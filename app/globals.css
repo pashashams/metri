@@ -133,6 +133,17 @@
     @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-[13px] text-foreground transition-colors hover:bg-surface-soft;
   }
 
+  /* One-off pistachio treatment for the hero trust badge.
+     Intentional exception to the gold trust accent — scoped to this badge only. */
+  .hero-trust-badge {
+    background-color: #e7f0df;
+    border-color: #b8c9a8;
+    color: #111111;
+  }
+  .hero-trust-badge-dot {
+    background-color: #8fa878;
+  }
+
   .divider {
     @apply h-px w-full bg-border;
   }
