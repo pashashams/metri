@@ -24,9 +24,7 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur-md">
       <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
-        <Link href="/app/home" aria-label="متری">
-          <Logo />
-        </Link>
+        <Logo href="/app/home" />
 
         <div className="mr-auto flex items-center gap-2 sm:gap-2.5">
           <Link

@@ -29,7 +29,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (resolved && !authed) {
-      router.replace(`/auth/login?next=${encodeURIComponent(pathname)}`);
+      // /app is just an alias for /app/home — send the user to the real screen.
+      const dest = pathname === "/app" ? "/app/home" : pathname;
+      router.replace(`/auth/login?next=${encodeURIComponent(dest)}`);
     }
   }, [resolved, authed, pathname, router]);
 
