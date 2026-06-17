@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import {
   Wallet,
-  Plus,
   ArrowUpRight,
   ArrowDownRight,
   ArrowDownToLine,
@@ -11,18 +10,18 @@ import {
   CreditCard,
   Loader2,
   CheckCircle2,
+  ShieldCheck,
 } from "lucide-react";
 
-import { toman, cn, faNum } from "@/lib/utils";
+import { toman, cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/primitives";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Panel } from "@/components/dashboard/widgets";
 import { ApiGate, ApiErrorState, LoadingState } from "@/components/ui/ApiStates";
 import {
   useWalletSummary,
   useWalletTransactions,
   useWithdrawals,
-  createMockTopup,
   requestWithdrawal,
 } from "@/hooks/use-wallet";
 import { mapTransaction } from "@/lib/api/mappers";
@@ -50,8 +49,6 @@ export function WalletView() {
   const summary = useWalletSummary();
   const txns = useWalletTransactions({ page: 1, page_size: 20 });
   const withdrawals = useWithdrawals({ page: 1, page_size: 20 });
-  const [topupBusy, setTopupBusy] = useState(false);
-  const [topupErr, setTopupErr] = useState<string | null>(null);
 
   // Withdrawal form state.
   const [wdAmount, setWdAmount] = useState("");
@@ -67,20 +64,6 @@ export function WalletView() {
         .reduce((acc, w) => acc + w.amount, 0),
     [withdrawals.data],
   );
-
-  async function handleTopup() {
-    setTopupErr(null);
-    setTopupBusy(true);
-    try {
-      await createMockTopup(100_000_000, `mock-topup-${Date.now()}`);
-      summary.refetch();
-      txns.refetch();
-    } catch (err) {
-      setTopupErr(toPersianError(err));
-    } finally {
-      setTopupBusy(false);
-    }
-  }
 
   async function handleWithdraw() {
     setWdErr(null);
@@ -133,16 +116,15 @@ export function WalletView() {
           <div className="mt-3 text-[32px] font-extrabold tracking-tight tnum">{toman(s.balance)}</div>
           <div className="mt-1 text-[12.5px] text-white/60">موجودی قابل استفاده برای سرمایه‌گذاری</div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              onClick={handleTopup}
-              disabled={topupBusy}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-surface px-5 text-[14px] font-medium text-foreground transition-colors hover:bg-surface-soft disabled:opacity-60"
+            <ButtonLink
+              href="/app/wallet?topup=1"
+              className="bg-surface text-foreground hover:bg-surface-soft"
             >
-              {topupBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" strokeWidth={2} />}
-              افزایش موجودی (آزمایشی)
-            </button>
+              <CreditCard className="h-4 w-4" strokeWidth={1.8} />
+              شارژ کیف پول
+            </ButtonLink>
           </div>
-          {topupErr && <p className="mt-3 text-[12px] text-rose-200">{topupErr}</p>}
+          <p className="mt-3 text-[11.5px] text-white/55">افزایش موجودی از طریق درگاه پرداخت انجام می‌شود.</p>
         </div>
 
         {/* Quick stats */}
@@ -260,21 +242,25 @@ export function WalletView() {
           )}
         </Panel>
 
-        {/* Payment methods (static placeholder — no backend payment-method API) */}
+        {/* Payment methods (static — wallet credit is created only after a verified payment) */}
         <Panel title="روش‌های پرداخت" bodyClassName="space-y-3">
           <div className="flex items-center justify-between rounded-[var(--radius-md)] border border-border bg-surface-muted p-4">
             <div className="flex items-center gap-3">
               <CreditCard className="h-5 w-5 text-foreground" strokeWidth={1.7} />
               <div>
-                <div className="text-[13px] font-bold text-foreground">پرداخت از کیف پول</div>
-                <div className="text-[11.5px] text-muted">شارژ آزمایشی برای محیط توسعه</div>
+                <div className="text-[13px] font-bold text-foreground">درگاه پرداخت بانکی</div>
+                <div className="text-[11.5px] text-muted">شارژ کیف پول از طریق درگاه امن</div>
               </div>
             </div>
-            <Badge tone="success">فعال</Badge>
+            <Badge tone="muted">آماده‌سازی</Badge>
           </div>
-          <Button variant="outline" size="sm" className="w-full" onClick={handleTopup} disabled={topupBusy}>
-            <Plus className="h-3.5 w-3.5" strokeWidth={2} /> افزایش موجودی آزمایشی
-          </Button>
+          <p className="flex items-start gap-2 text-[11.5px] leading-5 text-muted">
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.8} />
+            افزایش موجودی فقط پس از تأیید پرداخت انجام می‌شود.
+          </p>
+          <ButtonLink href="/app/wallet?topup=1" variant="outline" size="sm" className="w-full">
+            <CreditCard className="h-3.5 w-3.5" strokeWidth={1.8} /> شارژ کیف پول
+          </ButtonLink>
         </Panel>
       </div>
     </>

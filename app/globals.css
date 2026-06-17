@@ -71,6 +71,14 @@
     font-feature-settings: "tnum";
   }
 
+  /* Stable LTR rendering for digit sequences (national ID, phone, IBAN, account
+     numbers, amounts) inside the RTL layout: keeps numerals in reading order
+     and stops a long number from pushing the row sideways. Labels stay RTL. */
+  .num {
+    direction: ltr;
+    unicode-bidi: plaintext;
+  }
+
   ::selection {
     background: #050505;
     color: #ffffff;
@@ -152,6 +160,17 @@
 
   .divider {
     @apply h-px w-full bg-border;
+  }
+
+  /* Edge-to-edge horizontal shortcut rail (app quick actions). Scrolls on its
+     own without ever creating page-level horizontal overflow. */
+  .rail {
+    @apply flex snap-x snap-mandatory gap-2.5 overflow-x-auto scroll-px-4 pb-1;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
   }
 
   /* number badge for steps */

@@ -1,25 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Wallet,
-  Plus,
   ArrowUpRight,
   ArrowDownRight,
   ArrowDownToLine,
   Hash,
   Loader2,
   CheckCircle2,
+  CreditCard,
+  ShieldCheck,
 } from "lucide-react";
 
-import { toman, cn } from "@/lib/utils";
+import { toman, shortToman, faNum, cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { ApiGate, LoadingState, ApiErrorState } from "@/components/ui/ApiStates";
 import {
   useWalletSummary,
   useWalletTransactions,
   useWithdrawals,
-  createMockTopup,
+  initiateTopup,
   requestWithdrawal,
 } from "@/hooks/use-wallet";
 import { mapTransaction } from "@/lib/api/mappers";
@@ -28,6 +30,9 @@ import { toPersianError } from "@/lib/api/errors";
 import type { WithdrawalRequest, WithdrawalStatus } from "@/lib/api/types";
 
 import { AppStatusBadge, type StatusTone } from "./AppStatusBadge";
+
+/** Preset top-up amounts (toman). */
+const TOPUP_PRESETS = [5_000_000, 10_000_000, 50_000_000, 100_000_000];
 
 /** Persian/Arabic digits → ASCII, strip non-numeric. */
 function parseAmount(raw: string): number {
@@ -47,16 +52,30 @@ const WD_STATUS: Record<WithdrawalStatus, { label: string; tone: StatusTone }> =
 };
 
 export function AppWalletView() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   const summary = useWalletSummary();
   const txns = useWalletTransactions({ page: 1, page_size: 20 });
   const withdrawals = useWithdrawals({ page: 1, page_size: 20 });
 
-  const [topupBusy, setTopupBusy] = useState(false);
-  const [topupErr, setTopupErr] = useState<string | null>(null);
+  const [tuAmount, setTuAmount] = useState("");
+  const [tuBusy, setTuBusy] = useState(false);
+  const [tuErr, setTuErr] = useState<string | null>(null);
+  const topupRef = useRef<HTMLInputElement>(null);
+
   const [wdAmount, setWdAmount] = useState("");
   const [wdBusy, setWdBusy] = useState(false);
   const [wdErr, setWdErr] = useState<string | null>(null);
   const [wdOk, setWdOk] = useState<string | null>(null);
+
+  // Deep link from "شارژ کیف پول" shortcuts / the payment page's "تلاش مجدد".
+  useEffect(() => {
+    if (searchParams.get("topup") === "1") {
+      topupRef.current?.focus();
+      topupRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }, [searchParams]);
 
   const wdItems = withdrawals.data?.items ?? [];
   const pendingTotal = useMemo(
@@ -64,17 +83,30 @@ export function AppWalletView() {
     [withdrawals.data],
   );
 
+  /**
+   * Begin a top-up. We NEVER change the balance here — the backend creates a
+   * Pending payment intent and we send the user to pay. With a real gateway we
+   * redirect to its URL; without one we go to the in-app payment placeholder.
+   */
   async function handleTopup() {
-    setTopupErr(null);
-    setTopupBusy(true);
+    setTuErr(null);
+    const amount = parseAmount(tuAmount);
+    if (amount <= 0) {
+      setTuErr("مبلغ شارژ را وارد کنید.");
+      return;
+    }
+    setTuBusy(true);
     try {
-      await createMockTopup(100_000_000, `mock-topup-${Date.now()}`);
-      summary.refetch();
-      txns.refetch();
+      const res = await initiateTopup(amount, `topup-${amount}-${Date.now()}`);
+      if (res.gatewayEnabled && res.paymentUrl) {
+        window.location.href = res.paymentUrl;
+        return;
+      }
+      const qs = new URLSearchParams({ amount: String(amount), ref: res.paymentId });
+      router.push(`/app/wallet/payment?${qs.toString()}`);
     } catch (err) {
-      setTopupErr(toPersianError(err));
-    } finally {
-      setTopupBusy(false);
+      setTuErr(toPersianError(err));
+      setTuBusy(false);
     }
   }
 
@@ -126,18 +158,62 @@ export function AppWalletView() {
             <Wallet className="h-4 w-4" strokeWidth={1.7} />
             <span className="text-[12.5px]">موجودی کیف پول</span>
           </div>
-          <div className="mt-2 text-[30px] font-extrabold tracking-tight tnum">{toman(s.balance)}</div>
-          <div className="mt-1 text-[12px] text-white/55">موجودی قابل استفاده برای سرمایه‌گذاری</div>
-          <button
-            onClick={handleTopup}
-            disabled={topupBusy}
-            className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-surface px-5 text-[13.5px] font-medium text-foreground transition-colors hover:bg-surface-soft disabled:opacity-60"
-          >
-            {topupBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" strokeWidth={2} />}
-            افزایش موجودی (آزمایشی)
-          </button>
-          {topupErr && <p className="mt-3 text-[12px] text-rose-200">{topupErr}</p>}
+          <div className="mt-2 num tnum text-[30px] font-extrabold tracking-tight">{toman(s.balance)}</div>
+          <p className="mt-2 text-[11.5px] leading-5 text-white/55">
+            موجودی کیف پول برای خرید متری استفاده می‌شود. افزایش موجودی از طریق پرداخت بانکی انجام می‌شود.
+          </p>
         </div>
+      </div>
+
+      {/* Top-up — primary action. Routes to the payment gateway; never credits here. */}
+      <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-5 shadow-card">
+        <div className="flex items-center gap-2">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-line bg-gold-soft text-gold">
+            <CreditCard className="h-[18px] w-[18px]" strokeWidth={1.8} />
+          </span>
+          <h2 className="text-[15px] font-bold text-foreground">شارژ کیف پول</h2>
+        </div>
+
+        <label htmlFor="tu-amount" className="label mt-4">
+          مبلغ شارژ (تومان)
+        </label>
+        <input
+          id="tu-amount"
+          ref={topupRef}
+          className="input num tnum"
+          inputMode="numeric"
+          placeholder="مثال: ۱۰,۰۰۰,۰۰۰"
+          value={tuAmount}
+          onChange={(e) => setTuAmount(e.target.value)}
+        />
+        <div className="mt-3 flex flex-wrap gap-2">
+          {TOPUP_PRESETS.map((amt) => (
+            <button
+              key={amt}
+              type="button"
+              onClick={() => setTuAmount(faNum(amt))}
+              className="chip tnum"
+            >
+              {shortToman(amt)}
+            </button>
+          ))}
+        </div>
+
+        <Button className="mt-4 w-full" onClick={handleTopup} disabled={tuBusy}>
+          {tuBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <CreditCard className="h-4 w-4" strokeWidth={1.8} />}
+          انتقال به درگاه پرداخت
+        </Button>
+        {tuErr && <p className="mt-2 text-[12px] text-danger">{tuErr}</p>}
+        <ul className="mt-3 space-y-2">
+          <li className="flex items-start gap-2 text-[11.5px] leading-5 text-muted">
+            <CreditCard className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" strokeWidth={1.8} />
+            برای افزایش موجودی به صفحهٔ پرداخت منتقل می‌شوید.
+          </li>
+          <li className="flex items-start gap-2 text-[11.5px] leading-5 text-muted">
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" strokeWidth={1.8} />
+            افزایش موجودی فقط پس از تأیید پرداخت انجام می‌شود.
+          </li>
+        </ul>
       </div>
 
       {/* Quick stats */}

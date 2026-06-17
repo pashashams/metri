@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShieldAlert, ArrowLeft, FileText, Download, Info } from "lucide-react";
+import { FileText, Download, Info } from "lucide-react";
 
 import { toman } from "@/lib/utils";
 import { Panel, ActivityItem, ViewAllLink } from "@/components/dashboard/widgets";
@@ -15,6 +15,11 @@ import { normalizeKycState, KYC_STATE_META } from "@/lib/api/kyc";
 import type { RecentActivity } from "@/lib/api/types";
 
 import { AppSummaryCard } from "./AppSummaryCard";
+import { AppGuidance } from "./AppGuidance";
+import { AppHeroVisual } from "./AppHeroVisual";
+import { AppHowItWorks } from "./AppHowItWorks";
+import { AppFeatures } from "./AppFeatures";
+import { AppTrust } from "./AppTrust";
 import { QuickActions } from "./QuickActions";
 import { AppProjectCard } from "./AppProjectCard";
 
@@ -61,31 +66,31 @@ export function AppHome() {
   const activities = d.activities.items.slice(0, 5).map(activityToItem);
   const latestReports = (reports.data?.items ?? []).slice(0, 3);
 
+  const hasReports = latestReports.length > 0;
+
   return (
-    <div className="space-y-5">
-      {/* Greeting */}
-      <div>
+    <div className="space-y-6 pb-4">
+      {/* Welcome hero — warm, app-like intro with a calm product explanation */}
+      <div className="overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface p-5 shadow-card">
         <p className="text-[13px] text-muted">خوش آمدید{firstName ? "،" : ""}</p>
-        {firstName && <h1 className="text-[20px] font-extrabold text-foreground">{firstName}</h1>}
+        {firstName && <h1 className="text-[21px] font-extrabold leading-tight text-foreground">{firstName}</h1>}
+        <p className="mt-2 text-[12.5px] leading-6 text-muted">
+          متری، اپلیکیشن سرمایه‌گذاری مرحله‌ای در پروژه‌های ملکی است؛ از انتخاب پروژه تا مشاهدهٔ اسناد و مدیریت دارایی.
+        </p>
+        <div className="mt-4">
+          <AppHeroVisual />
+        </div>
       </div>
 
-      {/* KYC / action alert — shown until verified */}
-      {!kycMeta.isVerified && (
-        <Link
-          href="/app/kyc"
-          className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-warning-border/60 bg-warning-bg px-4 py-3.5 transition-colors hover:border-warning-border"
-        >
-          <span className="flex items-start gap-2.5">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-foreground" strokeWidth={1.8} />
-            <span className="text-[13px] leading-6 text-foreground">
-              {kycMeta.message} برای خرید متری و برداشت وجه، احراز هویت لازم است.
-            </span>
-          </span>
-          <ArrowLeft className="h-4 w-4 shrink-0 text-foreground" strokeWidth={1.8} />
-        </Link>
-      )}
+      {/* Guided next-best-step — the app assistant (also surfaces KYC) */}
+      <AppGuidance
+        kycVerified={kycMeta.isVerified}
+        walletBalance={s.walletBalance}
+        ownedMeters={s.ownedMeters}
+        hasReports={hasReports}
+      />
 
-      {/* Portfolio summary hero */}
+      {/* Portfolio snapshot */}
       <AppSummaryCard
         totalAssetValue={s.totalAssetValue}
         walletBalance={s.walletBalance}
@@ -96,17 +101,26 @@ export function AppHome() {
       {/* Quick actions */}
       <QuickActions />
 
+      {/* Guided journey — how to start */}
+      <AppHowItWorks />
+
+      {/* Feature discovery */}
+      <AppFeatures />
+
       {/* Featured / recommended projects */}
       {featured.length > 0 && (
         <section>
           <SectionTitle title="پروژه‌های پیشنهادی" href="/app/projects" />
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4">
             {featured.map((p) => (
               <AppProjectCard key={p.id} project={p} />
             ))}
           </div>
         </section>
       )}
+
+      {/* Trust / traceability */}
+      <AppTrust />
 
       {/* Latest reports */}
       <section>

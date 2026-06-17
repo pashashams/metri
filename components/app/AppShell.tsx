@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <AppViewport>
       <AppHeader />
-      <main className="flex-1 overflow-x-clip px-4 pb-6 pt-4">{children}</main>
+      <main className="flex-1 overflow-x-clip px-4 pb-10 pt-4">{children}</main>
       <AppBottomNav />
     </AppViewport>
   );

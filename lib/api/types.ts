@@ -188,6 +188,19 @@ export interface WithdrawalResult {
   availableToWithdraw: number;
 }
 
+/**
+ * Result of starting a wallet top-up. The wallet is NOT credited here — this
+ * only creates a Pending payment intent. When `gatewayEnabled` is false (no PSP
+ * configured yet) `paymentUrl` is null and the app shows a placeholder page.
+ */
+export interface TopupInitiation {
+  paymentId: string;
+  amount: number;
+  status: string;
+  gatewayEnabled: boolean;
+  paymentUrl: string | null;
+}
+
 /* ----------------------------- Investment -------------------------------- */
 
 export interface InvestmentOrder {

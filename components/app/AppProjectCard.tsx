@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin, TrendingUp, ArrowLeft } from "lucide-react";
 
 import type { Project } from "@/lib/data";
-import { faPercent, toman, shortToman } from "@/lib/utils";
+import { faNum, faPercent, shortToman } from "@/lib/utils";
 import { PropertyImage } from "@/components/ui/PropertyImage";
 import { ProgressBar } from "@/components/ui/primitives";
 import { RiskBadge } from "@/components/ui/RiskBadge";
@@ -37,23 +37,24 @@ export function AppProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="text-[15px] font-bold leading-6 text-foreground">{project.title}</h3>
-        <div className="mt-1 flex items-center gap-1.5 text-[12px] text-muted">
+        <h3 className="truncate text-[15px] font-bold leading-6 text-foreground">{project.title}</h3>
+        <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-muted">
           <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} />
-          {project.location}
+          <span className="truncate">{project.location}</span>
         </div>
 
         <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-          <div className="rounded-[12px] bg-surface-soft p-3">
+          <div className="min-w-0 rounded-[12px] bg-surface-soft p-3">
             <div className="text-[11px] text-muted">قیمت هر متر</div>
-            <div className="mt-1 text-[13.5px] font-extrabold text-foreground tnum">
-              {toman(project.pricePerMeter)}
+            <div className="mt-1 flex min-w-0 flex-wrap items-baseline gap-x-1 text-foreground">
+              <span className="num tnum text-[13.5px] font-extrabold">{faNum(project.pricePerMeter)}</span>
+              <span className="text-[10px] font-medium text-muted">تومان</span>
             </div>
           </div>
-          <div className="rounded-[12px] bg-surface-soft p-3">
+          <div className="min-w-0 rounded-[12px] bg-surface-soft p-3">
             <div className="text-[11px] text-muted">بازده سالانه</div>
             <div className="mt-1 inline-flex items-center gap-1 text-[13.5px] font-extrabold text-success tnum">
-              <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} />
+              <TrendingUp className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
               {faPercent(project.expectedReturn)}
             </div>
           </div>

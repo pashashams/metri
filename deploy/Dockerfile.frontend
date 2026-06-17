@@ -4,36 +4,64 @@
 # Build context = repository root.  FRAPPE_BASE_URL is intentionally NOT baked
 # in here — it is a server-only runtime env var (see compose). Only public
 # (NEXT_PUBLIC_*) values are available at build time.
+#
+# WORKDIR is /usr/src/app (NOT /app). With an App Router project, Next.js 14.2.x
+# silently fails to recognise the root app/layout.tsx when the project lives at
+# the absolute path /app (the cwd "/app" collides with the "app" router dir at
+# /app/app). The result is HTML with no <!DOCTYPE>/<html>/<body> and no CSS,
+# which crashes hydration (React #418/#423, HierarchyRequestError). Any other
+# path avoids it — see the build-time guard below that enforces a valid shell.
 # ---------------------------------------------------------------------------
 
 FROM node:20-alpine AS deps
-WORKDIR /app
+WORKDIR /usr/src/app
 COPY package.json package-lock.json* ./
-RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+# Restricted / flaky networks (this build host drops connections mid-fetch) can
+# leave a package only PARTIALLY extracted while npm still exits 0. Make the
+# install resilient (retries, generous timeouts, fewer parallel sockets) so
+# every package — including the platform-specific next-swc binary — downloads
+# completely, then verify a core next runtime file is present.
+RUN npm config set fetch-retries 6 \
+ && npm config set fetch-retry-factor 3 \
+ && npm config set fetch-retry-mintimeout 20000 \
+ && npm config set fetch-retry-maxtimeout 180000 \
+ && npm config set fetch-timeout 600000 \
+ && npm config set maxsockets 3 \
+ && (if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi) \
+ && test -f node_modules/next/dist/server/web/spec-extension/unstable-cache.js \
+ && test -f node_modules/next/dist/compiled/next-server/app-page.runtime.prod.js
 
 FROM node:20-alpine AS build
-WORKDIR /app
+WORKDIR /usr/src/app
 # NEXT_PUBLIC_* are inlined into the client bundle at build time.
 ARG NEXT_PUBLIC_APP_URL=https://melkmetri.example.com
 ENV NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
 ENV NEXT_TELEMETRY_DISABLED=1
-COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /usr/src/app/node_modules ./node_modules
 COPY . .
 # NOTE: `next build` fetches the Vazirmatn web font from Google Fonts — the
 # build host needs outbound internet access.
 RUN npm run build
+# Fail the image build if the prerendered home page is malformed (missing the
+# document wrapper or CSS). This is a safety net: it turns any future regression
+# of the SSR document shell into a hard build failure instead of a white screen
+# shipped to production.
+RUN test -f .next/server/app/index.html \
+ && grep -q "<!DOCTYPE html>" .next/server/app/index.html \
+ && test -d .next/static/css \
+ || (echo "ERROR: build produced malformed HTML (no <!DOCTYPE> or no CSS). Aborting." && exit 1)
 
 FROM node:20-alpine AS runner
-WORKDIR /app
+WORKDIR /usr/src/app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0
 RUN addgroup -g 1001 nodejs && adduser -S -u 1001 nextjs
 # Standalone server + static assets only (no node_modules needed at runtime).
-COPY --from=build /app/public ./public
-COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=build /usr/src/app/public ./public
+COPY --from=build --chown=nextjs:nodejs /usr/src/app/.next/standalone ./
+COPY --from=build --chown=nextjs:nodejs /usr/src/app/.next/static ./.next/static
 USER nextjs
 EXPOSE 3000
 # Lightweight health check (the app's home page).

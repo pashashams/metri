@@ -19,21 +19,26 @@ const ACTIONS: Action[] = [
   { label: "اسناد من", href: "/app/documents", icon: FileText },
 ];
 
-/** Compact action grid on the app home — the few things investors do most. */
+/**
+ * The few things investors do most, as an app-style shortcut rail. A single
+ * horizontally scrollable row of equal tiles — keeps full Persian labels at
+ * 320px without cramping and never adds page-level horizontal overflow (only
+ * the rail scrolls). Bleeds to the screen edges via -mx-4 / px-4.
+ */
 export function QuickActions() {
   return (
-    <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+    <div className="rail -mx-4 px-4">
       {ACTIONS.map((a) => {
         const Icon = a.icon;
         return (
           <Link
             key={a.label}
             href={a.href}
-            className="flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-border bg-surface p-3 text-center shadow-card transition-colors hover:bg-surface-soft"
+            className="flex w-[88px] shrink-0 snap-start flex-col items-center gap-2 rounded-[var(--radius-md)] border border-border bg-surface px-2 py-3.5 text-center shadow-card transition-colors hover:bg-surface-soft"
           >
             <span
               className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-full",
+                "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
                 a.primary
                   ? "border border-gold-line bg-gold-soft text-gold"
                   : "bg-surface-soft text-foreground",

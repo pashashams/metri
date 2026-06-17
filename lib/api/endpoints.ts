@@ -30,7 +30,10 @@ export const ENDPOINTS = {
   wallet: {
     summary: "melkmetri_core.api.wallet.get_wallet_summary",
     transactions: "melkmetri_core.api.wallet.get_wallet_transactions",
-    mockTopup: "melkmetri_core.api.wallet.create_mock_topup",
+    // Begins a gateway-backed top-up. NEVER credits the wallet directly — credit
+    // happens only after backend-verified payment. (create_mock_topup is a
+    // backend seed/test-only method and is intentionally not exposed here.)
+    initiateTopup: "melkmetri_core.api.wallet.initiate_topup",
     requestWithdrawal: "melkmetri_core.api.wallet.request_withdrawal",
     listWithdrawals: "melkmetri_core.api.wallet.list_withdrawals",
   },

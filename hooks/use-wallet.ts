@@ -4,6 +4,7 @@ import { frappeGet, frappePost } from "@/lib/api/browser-client";
 import { ENDPOINTS } from "@/lib/api/endpoints";
 import type {
   Paginated,
+  TopupInitiation,
   WalletSummary,
   WalletTransaction,
   WithdrawalRequest,
@@ -24,12 +25,16 @@ export function useWalletTransactions(params: Record<string, unknown> = {}) {
   );
 }
 
-/** DEV mock top-up. Pass an idempotencyKey to make retries safe. */
-export function createMockTopup(amount: number, idempotencyKey?: string) {
-  return frappePost<{ balance: number; totalCredit: number; totalDebit: number; entryCount: number }>(
-    ENDPOINTS.wallet.mockTopup,
-    { amount, idempotency_key: idempotencyKey },
-  );
+/**
+ * Start a wallet top-up. Creates a Pending payment intent on the backend and
+ * returns where to pay. This never changes the balance — credit is applied only
+ * after backend-verified payment. Pass an idempotencyKey to make retries safe.
+ */
+export function initiateTopup(amount: number, idempotencyKey?: string) {
+  return frappePost<TopupInitiation>(ENDPOINTS.wallet.initiateTopup, {
+    amount,
+    idempotency_key: idempotencyKey,
+  });
 }
 
 /** The current investor's withdrawal requests (most recent first). */

@@ -1,31 +1,69 @@
-/node_modules
-/.next
-/out
-/build
-next-env.d.ts
-*.tsbuildinfo
-.DS_Store
-.env*.local
-# env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.env.staging
-.env.production
-deploy/.env
-deploy/.env.staging
-deploy/.env.production
+# dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+vendor/
 
-# local Claude settings
-.claude/settings.local.json
-
-# local visual smoke-test screenshots
-.smoke/
-
-# Next / build
+# Next.js
 .next/
 out/
-dist/
-node_modules/
+.vercel/
+.turbo/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Frappe / bench runtime
+sites/
+logs/
+*.log
+
+# env / secrets
+.env
+.env.*
+!.env.example
+deploy/.env
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker local/runtime
+docker-data/
+mysql-data/
+redis-data/
+# local QA / smoke artifacts
+.qa/
+.smoke/
+
+# TypeScript incremental build
+*.tsbuildinfo
+
+# temporary captured pages
+page.html
+page-new.html
+
+# env / secrets
+.env
+.env.local
+.env.*.local
+deploy/.env
+
+# keep examples
+!.env.example
+!backend/.env.example
+!deploy/.env.example

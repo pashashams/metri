@@ -61,10 +61,21 @@ DocTypes); the privileged roles above bypass that filter.
   orders and the linked `Payment Transaction`.
 
 ### 6. Review top-up requests
-- Wallet top-ups in the MVP are dev-only (`create_mock_topup`, credits the
-  Wallet Ledger directly). A **real** gateway top-up would be a
-  `Payment Transaction` of type `Wallet Topup`.
-- **⚠ Gap:** no production payment-gateway integration yet (mock only).
+- Customer top-ups start at `initiate_topup`, which creates a **Pending**
+  `Payment Transaction` of type `Wallet Topup` and returns where to pay. It
+  **never** credits the Wallet Ledger — credit must come from a verified
+  payment (gateway callback/webhook → `Payment Transaction` Confirmed →
+  Wallet Ledger Credit). The customer UI redirects to the gateway `payment_url`,
+  or to the in-app placeholder (`/app/wallet/payment`) when no gateway is
+  configured.
+- Gateway readiness is read from site config: `payment_gateway_enabled`,
+  `payment_gateway_url` (optional `wallet_topup_min_amount`).
+- `create_mock_topup` (credits the ledger directly) is **dev/test-only**: it is
+  **not** whitelisted (unreachable over HTTP) and guarded to run only under
+  `developer_mode` or inside tests. Seeding uses `wallet_service.credit_wallet`.
+- **⚠ Gap:** no production payment-gateway integration yet — the verified-payment
+  callback that flips `Wallet Topup` to Confirmed and credits the ledger is
+  pending; until then balances do not increase from the customer flow.
 
 ### 7. Review & settle withdrawal requests
 - **DocType:** `Payment Transaction`, `transaction_type = Withdrawal`,

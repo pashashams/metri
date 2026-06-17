@@ -84,8 +84,78 @@ def get_wallet_transactions(source_type=None, entry_type=None, from_date=None, t
 
 @frappe.whitelist(methods=["POST"])
 @api_endpoint
+def initiate_topup(amount=None, idempotency_key=None):
+	"""Begin a wallet top-up through the payment gateway.
+
+	Creates a *Pending* ``Wallet Topup`` Payment Transaction and tells the client
+	where to send the user to pay. This endpoint NEVER credits the wallet — credit
+	happens only after the gateway verifies payment (callback/webhook), via the
+	immutable Wallet Ledger. When no gateway is configured the response carries
+	``gatewayEnabled = False`` and ``paymentUrl = None``; the app then shows a
+	"gateway being prepared" page and the balance stays exactly as it was.
+
+	Site config (common_site_config.json / site_config.json), all optional:
+	    payment_gateway_enabled : truthy to mark a real gateway as live
+	    payment_gateway_url     : base URL the user is redirected to to pay
+	    wallet_topup_min_amount : minimum allowed top-up (default 0)
+	"""
+	profile = get_current_investor_profile()
+	amount = to_float(amount)
+	if amount <= 0:
+		raise ApiError("BAD_REQUEST", "مبلغ شارژ باید بزرگ‌تر از صفر باشد.", 400)
+
+	min_amount = to_float(frappe.conf.get("wallet_topup_min_amount") or 0)
+	if min_amount and amount < min_amount:
+		raise ApiError(
+			"BAD_REQUEST",
+			f"حداقل مبلغ شارژ {int(min_amount):,} تومان است.",
+			400,
+		)
+
+	gateway_enabled = bool(frappe.conf.get("payment_gateway_enabled"))
+	gateway_url = frappe.conf.get("payment_gateway_url")
+
+	key = idempotency_key or f"topup::{frappe.generate_hash(length=18)}"
+	payment = payment_service.create_payment_transaction(
+		investor_profile=profile,
+		transaction_type="Wallet Topup",
+		amount=amount,
+		payment_method="Mock Gateway",
+		gateway_name="Online Gateway" if gateway_enabled else None,
+		idempotency_key=key,
+	)
+
+	payment_url = None
+	if gateway_enabled and gateway_url:
+		payment_url = f"{str(gateway_url).rstrip('/')}?ref={payment.name}&amount={int(amount)}"
+
+	return {
+		"paymentId": payment.name,
+		"amount": float(amount),
+		"status": payment.status,  # always "Pending" — no credit yet
+		"gatewayEnabled": gateway_enabled,
+		"paymentUrl": payment_url,
+	}
+
+
+@api_endpoint
 def create_mock_topup(amount=None, idempotency_key=None):
-	"""DEVELOPMENT-ONLY wallet top-up (no real gateway)."""
+	"""DEVELOPMENT/TEST-ONLY wallet top-up (no real gateway).
+
+	Directly credits the Wallet Ledger, so it must never run in production or be
+	reachable by app users. Hardening:
+	  * NOT whitelisted -> cannot be invoked over HTTP / from any client.
+	  * Runtime guard -> only runs under ``developer_mode`` or inside tests.
+	Customer wallet credit must always flow through a verified payment, never
+	this helper. (Seeding uses ``wallet_service.credit_wallet`` directly.)
+	"""
+	if not (frappe.conf.get("developer_mode") or frappe.flags.in_test):
+		raise ApiError(
+			"FORBIDDEN",
+			"شارژ آزمایشی فقط در محیط توسعه یا آزمون مجاز است.",
+			403,
+		)
+
 	profile = get_current_investor_profile()
 	amount = to_float(amount)
 	if amount <= 0:

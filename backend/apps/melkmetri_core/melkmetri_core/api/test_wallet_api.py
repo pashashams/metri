@@ -1,6 +1,7 @@
 # Copyright (c) 2026, ملک متری and contributors
 # See license.txt
 
+import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from melkmetri_core.api import wallet
@@ -30,6 +31,28 @@ class TestWalletApi(FrappeTestCase):
 			res = wallet.create_mock_topup(amount=3000, idempotency_key="API-TOPUP-C")
 		self.assertEqual(res["data"]["balance"], 3000)
 
+	def test_mock_topup_blocked_outside_dev_or_test(self):
+		"""Production guard: no developer_mode + not in a test run -> forbidden,
+		and crucially no Wallet Ledger credit is created."""
+		investor = make_investor("wal_blk", "9300000031")
+		original_in_test = frappe.flags.in_test
+		original_dev = frappe.conf.get("developer_mode")
+		try:
+			frappe.flags.in_test = False
+			frappe.conf["developer_mode"] = 0
+			with as_user(investor.user):
+				res = wallet.create_mock_topup(amount=1000)
+				self.assertFalse(res["ok"])
+				self.assertEqual(res["error"]["code"], "FORBIDDEN")
+				summary = wallet.get_wallet_summary()
+			self.assertEqual(summary["data"]["balance"], 0)
+		finally:
+			frappe.flags.in_test = original_in_test
+			if original_dev is None:
+				frappe.conf.pop("developer_mode", None)
+			else:
+				frappe.conf["developer_mode"] = original_dev
+
 	def test_transactions_paginated(self):
 		investor = make_investor("wal_d", "9300000004")
 		for _ in range(5):
@@ -39,6 +62,33 @@ class TestWalletApi(FrappeTestCase):
 		self.assertTrue(res["ok"])
 		self.assertEqual(len(res["data"]["items"]), 2)
 		self.assertEqual(res["data"]["pagination"]["total"], 5)
+
+	def test_initiate_topup_creates_pending_without_credit(self):
+		investor = make_investor("wal_tu", "9300000020")
+		with as_user(investor.user):
+			res = wallet.initiate_topup(amount=5000)
+			self.assertTrue(res["ok"])
+			# No gateway configured in tests -> placeholder, no redirect URL.
+			self.assertFalse(res["data"]["gatewayEnabled"])
+			self.assertIsNone(res["data"]["paymentUrl"])
+			self.assertEqual(res["data"]["status"], "Pending")
+			# Crucially, the wallet is NOT credited by initiating a top-up.
+			summary = wallet.get_wallet_summary()
+		self.assertEqual(summary["data"]["balance"], 0)
+
+	def test_initiate_topup_rejects_non_positive(self):
+		investor = make_investor("wal_tv", "9300000021")
+		with as_user(investor.user):
+			res = wallet.initiate_topup(amount=0)
+		self.assertFalse(res["ok"])
+		self.assertEqual(res["error"]["code"], "BAD_REQUEST")
+
+	def test_initiate_topup_idempotent(self):
+		investor = make_investor("wal_tw", "9300000022")
+		with as_user(investor.user):
+			first = wallet.initiate_topup(amount=5000, idempotency_key="API-TOPUP-INIT")
+			second = wallet.initiate_topup(amount=5000, idempotency_key="API-TOPUP-INIT")
+		self.assertEqual(first["data"]["paymentId"], second["data"]["paymentId"])
 
 	def test_request_withdrawal_creates_pending_no_debit(self):
 		investor = make_investor("wal_wd", "9300000010")
