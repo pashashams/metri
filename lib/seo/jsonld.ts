@@ -95,7 +95,7 @@ export function realEstateListingSchema(project: Project): Json {
     name: project.title,
     url: abs(`/projects/${project.id}`),
     description: project.description,
-    image: project.image,
+    image: abs(project.image),
     datePosted: undefined,
     inLanguage: "fa-IR",
     address: {
@@ -123,7 +123,7 @@ export function articleSchema(article: Article): Json {
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
-    image: article.image,
+    image: abs(article.image),
     articleSection: article.category,
     keywords: article.tags.join("، "),
     inLanguage: "fa-IR",

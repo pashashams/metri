@@ -3,24 +3,33 @@
  * No backend. All values are illustrative but internally consistent.
  * ------------------------------------------------------------------------- */
 
-const U = (id: string, w = 1200) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
-
-/** Curated neutral architecture / interior photography. */
+/*
+ * Curated neutral architecture / interior photography.
+ *
+ * These are SELF-HOSTED under /public/images (root-relative, same-origin URLs)
+ * on purpose. They were previously hot-linked from images.unsplash.com, which
+ * is filtered/throttled on many Iranian mobile networks — so the photos loaded
+ * on desktop/VPN but rendered blank on real phones. Serving them from our own
+ * origin makes them load reliably on every device and network, and keeps them
+ * inside the `img-src 'self'` Content-Security-Policy.
+ *
+ * To refresh/replace a photo, drop a new file at the matching /public/images
+ * path (the regression test in lib/images.test.ts enforces these stay local).
+ */
 export const IMAGES = {
-  buildingA: U("1545324418-cc1a3fa10c00"),
-  buildingB: U("1512917774080-9991f1c4c750"),
-  buildingC: U("1486406146926-c627a92ad1ab"),
-  buildingD: U("1460317442991-0ec209397118"),
-  buildingE: U("1494526585095-c41746248156"),
-  buildingF: U("1502672260266-1c1ef2d93688"),
-  buildingG: U("1448630360428-65456885c650"),
-  buildingH: U("1481253127861-534498168948"),
-  tower: U("1487958449943-2429e8be8625"),
-  interiorA: U("1505691938895-1758d7feb511"),
-  interiorB: U("1493809842364-78817add7ffb"),
-  interiorC: U("1560448204-e02f11c3d0e2"),
-  hero: U("1542621334-a254cf47733d", 1500),
+  buildingA: "/images/buildingA.jpg",
+  buildingB: "/images/buildingB.jpg",
+  buildingC: "/images/buildingC.jpg",
+  buildingD: "/images/buildingD.jpg",
+  buildingE: "/images/buildingE.jpg",
+  buildingF: "/images/buildingF.jpg",
+  buildingG: "/images/buildingG.jpg",
+  buildingH: "/images/buildingH.jpg",
+  tower: "/images/tower.jpg",
+  interiorA: "/images/interiorA.jpg",
+  interiorB: "/images/interiorB.jpg",
+  interiorC: "/images/interiorC.jpg",
+  hero: "/images/hero.jpg",
 } as const;
 
 export type ProjectStatus = "open" | "funding" | "completed" | "new";
