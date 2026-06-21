@@ -3,8 +3,10 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Smartphone, Lock, Loader2 } from "lucide-react";
+import { Lock, Loader2, Mail } from "lucide-react";
+
 import { Button } from "@/components/ui/Button";
+import { OtpLoginFlow } from "@/components/auth/OtpLoginFlow";
 
 /** Only allow same-origin internal paths as the post-login destination. */
 function safeNext(raw: string | null): string {
@@ -12,10 +14,9 @@ function safeNext(raw: string | null): string {
   return "/app/home";
 }
 
-function LoginForm() {
+/** Secondary email + password login (preserved alongside the primary OTP flow). */
+function PasswordForm({ next, onBack }: { next: string; onBack: () => void }) {
   const router = useRouter();
-  const params = useSearchParams();
-  const next = safeNext(params.get("next"));
   const [usr, setUsr] = useState("");
   const [pwd, setPwd] = useState("");
   const [busy, setBusy] = useState(false);
@@ -23,7 +24,7 @@ function LoginForm() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (busy) return; // guard against double submit
+    if (busy) return;
     if (!usr.trim() || !pwd) {
       setError("نام کاربری و رمز عبور را وارد کنید.");
       return;
@@ -53,16 +54,14 @@ function LoginForm() {
 
   return (
     <div>
-      <h1 className="text-2xl font-extrabold tracking-tight text-foreground">ورود به حساب کاربری</h1>
-      <p className="mt-2 text-[14px] text-muted">
-        برای دسترسی به اپلیکیشن متری وارد شوید.
-      </p>
+      <h1 className="text-2xl font-extrabold tracking-tight text-foreground">ورود با ایمیل و رمز عبور</h1>
+      <p className="mt-2 text-[14px] text-muted">با حساب ایمیل و رمز عبور خود وارد شوید.</p>
 
       <form className="mt-8 space-y-4" onSubmit={onSubmit}>
         <div>
-          <label htmlFor="login-usr" className="label">شماره موبایل یا ایمیل</label>
+          <label htmlFor="login-usr" className="label">ایمیل یا نام کاربری</label>
           <div className="relative">
-            <Smartphone className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" strokeWidth={1.7} />
+            <Mail className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" strokeWidth={1.7} />
             <input
               id="login-usr"
               name="username"
@@ -98,11 +97,6 @@ function LoginForm() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2.5 text-[13px] text-muted">
-          <input type="checkbox" className="h-4 w-4 rounded border-border-strong accent-foreground" />
-          مرا به خاطر بسپار
-        </label>
-
         {error && (
           <p
             id="login-error"
@@ -117,27 +111,51 @@ function LoginForm() {
           {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> در حال ورود…</> : "ورود"}
         </Button>
 
-        <div className="relative py-2 text-center">
-          <span className="relative z-10 bg-background px-3 text-[12px] text-muted-foreground">یا</span>
-          <span className="absolute inset-x-0 top-1/2 h-px bg-border" />
-        </div>
-
-        <Button type="button" variant="outline" size="lg" className="w-full">ورود با رمز یک‌بار مصرف</Button>
+        <Button type="button" variant="ghost" size="md" className="w-full" onClick={onBack}>
+          بازگشت به ورود با کد یک‌بار مصرف
+        </Button>
       </form>
+    </div>
+  );
+}
 
-      <p className="mt-8 text-center text-[13.5px] text-muted">
-        حساب کاربری ندارید؟{" "}
-        <Link href="/auth/register" className="font-semibold text-foreground hover:underline">ثبت‌نام کنید</Link>
-      </p>
+function LoginInner() {
+  const params = useSearchParams();
+  const next = safeNext(params.get("next"));
+  const [mode, setMode] = useState<"otp" | "password">("otp");
+
+  return (
+    <div>
+      {mode === "otp" ? (
+        <>
+          <OtpLoginFlow next={next} purpose="Login" />
+
+          <div className="relative py-5 text-center">
+            <span className="relative z-10 bg-background px-3 text-[12px] text-muted-foreground">یا</span>
+            <span className="absolute inset-x-0 top-1/2 h-px bg-border" />
+          </div>
+
+          <Button type="button" variant="outline" size="lg" className="w-full" onClick={() => setMode("password")}>
+            ورود با ایمیل و رمز عبور
+          </Button>
+
+          <p className="mt-8 text-center text-[13.5px] text-muted">
+            حساب کاربری ندارید؟{" "}
+            <Link href="/auth/register" className="font-semibold text-foreground hover:underline">با شماره موبایل ثبت‌نام کنید</Link>
+          </p>
+        </>
+      ) : (
+        <PasswordForm next={next} onBack={() => setMode("otp")} />
+      )}
     </div>
   );
 }
 
 export default function LoginPage() {
-  // LoginForm reads ?next= via useSearchParams → must sit under Suspense.
+  // LoginInner reads ?next= via useSearchParams → must sit under Suspense.
   return (
     <Suspense fallback={<div className="min-h-[320px]" />}>
-      <LoginForm />
+      <LoginInner />
     </Suspense>
   );
 }

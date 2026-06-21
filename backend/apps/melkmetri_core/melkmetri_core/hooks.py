@@ -51,8 +51,12 @@ before_migrate = "melkmetri_core.melkmetri_core.setup.before_migrate"
 
 # Scheduled Tasks
 # ---------------
-# Rent distribution reminders, market order expiry, etc. — added later.
-# scheduler_events = {}
+# Close out long-stale OTP challenges (Verified/Failed rows are kept for audit).
+scheduler_events = {
+	"daily": [
+		"melkmetri_core.services.otp_service.cleanup_expired",
+	],
+}
 
 # Testing
 # -------
@@ -86,6 +90,7 @@ permission_query_conditions = {
 	"Rent Distribution Line": "melkmetri_core.melkmetri_core.doctype.rent_distribution_line.rent_distribution_line.get_permission_query_conditions",
 	"Secondary Market Order": "melkmetri_core.melkmetri_core.doctype.secondary_market_order.secondary_market_order.get_permission_query_conditions",
 	"Secondary Market Trade": "melkmetri_core.melkmetri_core.doctype.secondary_market_trade.secondary_market_trade.get_permission_query_conditions",
+	"OTP Challenge": "melkmetri_core.melkmetri_core.doctype.otp_challenge.otp_challenge.get_permission_query_conditions",
 }
 
 has_permission = {
@@ -102,4 +107,5 @@ has_permission = {
 	"Rent Distribution Line": "melkmetri_core.melkmetri_core.doctype.rent_distribution_line.rent_distribution_line.has_permission",
 	"Secondary Market Order": "melkmetri_core.melkmetri_core.doctype.secondary_market_order.secondary_market_order.has_permission",
 	"Secondary Market Trade": "melkmetri_core.melkmetri_core.doctype.secondary_market_trade.secondary_market_trade.has_permission",
+	"OTP Challenge": "melkmetri_core.melkmetri_core.doctype.otp_challenge.otp_challenge.has_permission",
 }

@@ -17,11 +17,18 @@ class InvestorProfile(Document):
 		self.set_created_at()
 
 	def validate_national_id(self):
-		"""National ID, when provided, must be exactly 10 digits."""
-		if not self.national_id:
+		"""National ID is optional (phone-OTP signups have none yet); when provided
+		it must be exactly 10 digits.
+
+		An empty value is normalised to ``None`` (stored as SQL NULL) so the unique
+		index permits many profiles without a national ID — the same trick used for
+		empty unique gateway references on Payment Transaction.
+		"""
+		national_id = (self.national_id or "").strip()
+		if not national_id:
+			self.national_id = None
 			return
 
-		national_id = self.national_id.strip()
 		if not (national_id.isdigit() and len(national_id) == 10):
 			frappe.throw(
 				_("National ID (کد ملی) must be numeric and exactly 10 digits."),
